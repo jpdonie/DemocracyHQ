@@ -27,7 +27,7 @@ export function AboutPage({ route }: { route: Route }) {
         <ul className="plain-list spaced">
           <li><strong>Not legal advice.</strong> Nothing here is a substitute for a lawyer or for reading the source documents.</li>
           <li><strong>Not an official source.</strong> {APP_NAME} is not operated by any court, legislature or election office. The official record always controls.</li>
-          <li><strong>Not complete.</strong> Coverage is deliberately narrow and is set out in full under <A to={buildHash(['sources'], { section: 'coverage' })}>Data and methodology</A>. A data gap is not evidence of absence.</li>
+          <li><strong>Not complete.</strong> Coverage is deliberately narrow and is set out in full under <A to={buildHash(['sources'], { section: 'coverage' })}>Data and methodology</A>. How much of the election litigation on other people&rsquo;s lists is here is measured on the <A to={buildHash(['evaluation'])}>evaluation page</A>. A data gap is not evidence of absence.</li>
           <li><strong>Not voting guidance.</strong> It does not tell anyone whether, where or how they can vote. Ask your state or local election office.</li>
           <li><strong>Not predictive.</strong> It does not forecast outcomes and does not say whether a map or a law is lawful.</li>
         </ul>

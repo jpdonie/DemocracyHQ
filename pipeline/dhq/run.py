@@ -45,7 +45,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable, Dict, List, NoReturn, Optional
 
-from . import about, circuits, classify, evidence, government
+from . import about, circuits, classify, evaluation, evidence, government
 from .adapters import ca_leginfo, census_geo, census_pop, cl_dockets, cl_opinions, congress, officials, os_bulk, scotus, uscourts
 from .cli import EXIT_UNEXPECTED, LOG_FORMAT
 from .http import CredentialMissing, FetchError, Fetcher
@@ -2427,6 +2427,7 @@ OTHER_RULES = [
                     "at least one paragraph. The counts come from a standard longest-common-subsequence comparison of the extracted paragraphs."},
     *about.RULES,
     *government.RULES,
+    *evaluation.RULES,
 ]
 
 
@@ -2659,6 +2660,12 @@ def _build_release(ctx: Context, incoming: Path) -> None:
                                     "pattern": "(any entry no rule above matches, or an entry without text)"}],
         "otherRules": OTHER_RULES,
     }, indent=1)
+    # What the release holds of the cases on other people's lists, and what readers' audits found. It is measured on
+    # the tree about to be published. If it cannot be measured, the release is published with the earlier figures.
+    try:
+        write_json(incoming / evaluation.FILE, evaluation.build(incoming, SEEDS_DIR, ctx.now), indent=1)
+    except Exception:  # noqa: BLE001 - a measurement must not stop the records from being published
+        log.exception("the evaluation could not be rebuilt; the earlier one, if any, stays published")
 
     published = sorted(p.relative_to(incoming).as_posix() for p in incoming.rglob("*") if p.is_file())
     previous = {s["id"]: s for s in (read_json(ctx.public / "sources.json") or {}).get("sources", [])}

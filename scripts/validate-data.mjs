@@ -90,6 +90,7 @@ const geoIndex = parse(S.GeoIndexSchema, 'geo/index.json', read('geo/index.json'
 const countyCd = parse(S.CountyCdSchema, 'geo/county_cd119.json', read('geo/county_cd119.json'));
 const circuitsFile = parse(S.CircuitsFileSchema, 'geo/circuits.json', read('geo/circuits.json'));
 const government = parse(S.GovernmentFileSchema, 'government.json', read('government.json'));
+const evaluation = parse(S.EvaluationFileSchema, 'evaluation.json', read('evaluation.json'));
 const caseIndex = parse(S.CaseIndexSchema, 'litigation/index.json', read('litigation/index.json'));
 const circuitIndex = parse(S.CircuitIndexSchema, 'circuits/index.json', read('circuits/index.json'));
 const circuitScan = parse(S.CircuitScanSchema, 'circuits/scan.json', read('circuits/scan.json'));
@@ -795,6 +796,52 @@ if (government) {
   if (errors.length === before) {
     const tally = governmentLib.controlTally(government.governments.filter((record) => record.id.startsWith('state:')));
     pass('Who holds office', `the United States and ${listed.length} states; every chamber's parties add up to its members, and every majority and every government follows from the published parts (${tally.R} Republican, ${tally.D} Democratic, ${tally.divided} divided, ${tally.undetermined} not determined)`);
+  }
+}
+
+/* ---------- 5b. evaluation ---------- */
+// The figures are worked out a second time here from their own parts: a share from its count, and a list's total
+// from the cases found and the cases listed as not found.
+if (evaluation) {
+  const before = errors.length;
+  const share = (value, at) => {
+    if (value.count > value.of) fail(`evaluation.json: ${at} counts ${value.count} of ${value.of}`);
+    const expected = value.of > 0 ? Math.round((value.count / value.of) * 10000) / 10000 : null;
+    if (value.share !== expected) fail(`evaluation.json: ${at} gives the share ${value.share}, its counts give ${expected}`);
+    if ((value.interval === null) !== (value.of === 0)) fail(`evaluation.json: ${at} has ${value.interval ? 'an' : 'no'} interval for a total of ${value.of}`);
+    if (value.interval && !(value.interval.low <= value.share && value.share <= value.interval.high)) fail(`evaluation.json: ${at} has a share outside its own interval`);
+  };
+  const seenLists = new Set();
+  for (const list of evaluation.references) {
+    const at = `the list ${list.id}`;
+    if (seenLists.has(list.id)) fail(`evaluation.json: ${at} is given twice`);
+    seenLists.add(list.id);
+    if (!ruleIds.has(list.ruleId)) fail(`evaluation.json: ${at} cites unknown rule ${list.ruleId}`);
+    share(list.found, at);
+    if (list.found.of !== list.listed) fail(`evaluation.json: ${at} lists ${list.listed} cases and compares ${list.found.of}`);
+    if (list.found.count + list.missed.length !== list.listed) fail(`evaluation.json: ${at} lists ${list.listed} cases, but ${list.found.count} found and ${list.missed.length} not found do not add up to that`);
+    if (list.periodFrom > list.periodTo) fail(`evaluation.json: ${at} has a period that ends before it begins`);
+    list.steps.forEach((step) => share(step, `${at}, step "${step.label}"`));
+    for (const stratum of list.strata) {
+      stratum.rows.forEach((row) => share(row, `${at}, ${stratum.dimension}, "${row.label}"`));
+      if (stratum.rows.reduce((sum, row) => sum + row.count, 0) !== list.found.count) fail(`evaluation.json: ${at}: the rows by ${stratum.dimension} do not add up to the ${list.found.count} cases found`);
+    }
+  }
+  if (!ruleIds.has(evaluation.audits.ruleId)) fail(`evaluation.json: the audits cite unknown rule ${evaluation.audits.ruleId}`);
+  const auditIds = new Set(evaluation.audits.audits.map((audit) => audit.id));
+  for (const audit of evaluation.audits.audits) {
+    const at = `the audit ${audit.id}`;
+    share(audit.confirmed, at);
+    if (audit.yes + audit.no + audit.unsure !== audit.judged) fail(`evaluation.json: ${at} judged ${audit.judged} items, and its answers add up to ${audit.yes + audit.no + audit.unsure}`);
+    if (audit.confirmed.count !== audit.yes || audit.confirmed.of !== audit.yes + audit.no) fail(`evaluation.json: ${at} gives a share confirmed that is not its "yes" out of its "yes" and "no"`);
+  }
+  for (const pair of evaluation.audits.comparisons) {
+    if (!auditIds.has(pair.first) || !auditIds.has(pair.second)) fail(`evaluation.json: a comparison names an audit that is not listed (${pair.first}, ${pair.second})`);
+    if (pair.shared < evaluation.audits.minSharedItems || pair.agreed.of !== pair.shared) fail(`evaluation.json: the comparison of ${pair.first} and ${pair.second} does not rest on its ${pair.shared} shared items`);
+    share(pair.agreed, `the comparison of ${pair.first} and ${pair.second}`);
+  }
+  if (errors.length === before) {
+    pass('Evaluation', `${evaluation.references.length} outside list(s) and ${evaluation.audits.audits.length} audit(s); every share follows from its counts, and the cases found and not found add up to each list`);
   }
 }
 

@@ -417,6 +417,7 @@ export function SourcesPage({ route }: { route: Route }) {
           <a href={buildHash(['sources'], { section: 'geography' })}>Geography</a>
           <a href={buildHash(['sources'], { section: 'pipeline' })}>Processing</a>
           <a href={buildHash(['sources'], { section: 'corrections' })}>Corrections</a>
+          <a href={buildHash(['evaluation'])}>Evaluation: how complete, how correct</a>
         </nav>
       </header>
 

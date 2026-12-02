@@ -23,6 +23,8 @@ test.describe('Accessibility: automated WCAG 2.2 A and AA rules', () => {
     ['#/place/cd120:0612', 'California Congressional District 12'],
     ['#/sources', 'Data sources and methodology'],
     ['#/about', 'About DemocracyHQ'],
+    ['#/evaluation', 'How complete, and how correct?'],
+    ['#/evaluation/audit?task=tags', 'Check a sample yourself'],
     ['#/watchlist', 'Your watchlist'],
     [`#/pack/bill/${BILL.id}`, /AB 604/],
     [`#/pack/case/${CASE.id}`, /^Louisiana v\. Phillip Callais/],

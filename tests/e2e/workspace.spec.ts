@@ -61,7 +61,7 @@ test.describe('Geographic research workspace', () => {
 
   test('moves between a place, a court case and a bill without losing the thread', async ({ page }) => {
     await open(page, '#/place/state:06?tab=litigation');
-    await page.getByRole('tabpanel').getByRole('link', { name: /Tangipa/ }).click();
+    await page.getByRole('tabpanel').getByRole('link', { name: /Tangipa, et al\./ }).click();
     await expect(page).toHaveURL(/#\/litigation\/scotus-25a839$/);
     await expect(heading(page)).toContainText('Tangipa');
 

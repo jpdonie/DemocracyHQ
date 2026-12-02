@@ -1,0 +1,2152 @@
+{
+ "audits": {
+  "audits": [],
+  "comparisons": [],
+  "minSharedItems": 10,
+  "ruleId": "eval-audit-1",
+  "schema": "dhq-audit-1"
+ },
+ "generatedAt": "2026-12-02T20:07:28Z",
+ "interval": {
+  "level": 0.95,
+  "method": "wilson"
+ },
+ "publishedDistrictAndStateCases": 599,
+ "references": [
+  {
+   "caveat": "The published dockets are selected by the same label, so this figure measures how much of the courts' own category reaches the RECAP Archive and this site. It does not measure election cases filed under other labels.",
+   "definition": "The clerk of the court assigns the nature of suit when a case is opened. The courts report every case to the Administrative Office, so the list is a census of that label, not a sample.",
+   "found": {
+    "count": 293,
+    "interval": {
+     "high": 0.8592,
+     "low": 0.78
+    },
+    "of": 356,
+    "share": 0.823
+   },
+   "id": "fjc-idb",
+   "listed": 356,
+   "matching": "By court, year and sequence number of the docket number. No title is compared.",
+   "missed": [
+    {
+     "court": "txwd",
+     "date": "2024-01-03",
+     "docketId": null,
+     "docketNumber": "1:22-cv-01008",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "LUTOSTANSKI, ET AL v. BROWN, ET AL"
+    },
+    {
+     "court": "flsd",
+     "date": "2024-01-16",
+     "docketId": null,
+     "docketNumber": "1:24-cv-20194",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "HAFNER v. DESANTIS, ET AL"
+    },
+    {
+     "court": "pawd",
+     "date": "2024-01-23",
+     "docketId": null,
+     "docketNumber": "2:24-cv-00086",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "HAFNER v. PENNSYLVANIA GOVERNOR, ET AL"
+    },
+    {
+     "court": "rid",
+     "date": "2024-02-08",
+     "docketId": null,
+     "docketNumber": "1:24-cv-00055",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "HAFNER v. MCKEE, ET AL"
+    },
+    {
+     "court": "cand",
+     "date": "2024-02-12",
+     "docketId": null,
+     "docketNumber": "3:24-cv-00832",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "REYBOL v. CALIFORNIA CONTRA COSTA COUNTY"
+    },
+    {
+     "court": "ilnd",
+     "date": "2024-02-15",
+     "docketId": null,
+     "docketNumber": "1:24-cv-01302",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "CLEMENS v. KIDS ABOVE ALL, ET AL"
+    },
+    {
+     "court": "flnd",
+     "date": "2024-03-08",
+     "docketId": null,
+     "docketNumber": "4:21-cv-00201",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "FLORIDA RISING TOGETHER, ET AL v. LEE, ET AL"
+    },
+    {
+     "court": "flnd",
+     "date": "2024-03-08",
+     "docketId": null,
+     "docketNumber": "4:21-cv-00187",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "FLORIDA STATE CONFERENC, ET AL v. LEE, ET AL"
+    },
+    {
+     "court": "flnd",
+     "date": "2024-03-08",
+     "docketId": null,
+     "docketNumber": "4:21-cv-00242",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "HARRIET TUBMAN FREEDOM , ET AL v. LEE, ET AL"
+    },
+    {
+     "court": "flnd",
+     "date": "2024-03-08",
+     "docketId": null,
+     "docketNumber": "4:21-cv-00186",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "LEAGUE OF WOMEN VOTERS , ET AL v. LEE, ET AL"
+    },
+    {
+     "court": "gand",
+     "date": "2024-04-02",
+     "docketId": null,
+     "docketNumber": "1:18-cv-04727",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "GEORGIA COALITION FOR T, ET AL v. RAFFENSPERGER"
+    },
+    {
+     "court": "ord",
+     "date": "2024-04-24",
+     "docketId": null,
+     "docketNumber": "3:22-cv-01675",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "GUNTER, ET AL v. GAMBEE, ET AL"
+    },
+    {
+     "court": "ord",
+     "date": "2024-04-24",
+     "docketId": null,
+     "docketNumber": "3:22-cv-01743",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "MORRISE, ET AL v. HARRINGTON, ET AL"
+    },
+    {
+     "court": "ohnd",
+     "date": "2024-05-01",
+     "docketId": null,
+     "docketNumber": "4:22-cv-00612",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "SIMON, ET AL v. DEWINE, ET AL"
+    },
+    {
+     "court": "pawd",
+     "date": "2024-05-08",
+     "docketId": null,
+     "docketNumber": "1:22-cv-00339",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "PENNSYLVANIA STATE CONF, ET AL v. SCHMIDT, ET AL"
+    },
+    {
+     "court": "txsd",
+     "date": "2024-05-09",
+     "docketId": null,
+     "docketNumber": "4:24-cv-01744",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "BAUTISTA v. HUMBLE ISD, ET AL"
+    },
+    {
+     "court": "paed",
+     "date": "2024-06-05",
+     "docketId": null,
+     "docketNumber": "2:24-cv-02425",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MANCINI, ET AL v. DELAWARE COUNTY, PA, ET AL"
+    },
+    {
+     "court": "lawd",
+     "date": "2024-06-07",
+     "docketId": null,
+     "docketNumber": "1:24-cv-00777",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "SNOW, ET AL v. ALEXANDRIA, ET AL"
+    },
+    {
+     "court": "ilcd",
+     "date": "2024-06-10",
+     "docketId": null,
+     "docketNumber": "4:24-cv-04102",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "JEFFERSON v. HARRISON"
+    },
+    {
+     "court": "ilnd",
+     "date": "2024-06-24",
+     "docketId": null,
+     "docketNumber": "3:24-cv-50250",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "DE LA CRUZ MARTINEZ, ET AL v. THE SUPERIOR COURT OF PENSYLVA"
+    },
+    {
+     "court": "txsd",
+     "date": "2024-06-26",
+     "docketId": null,
+     "docketNumber": "3:24-cv-00194",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "JASO v. ANGLETON INDEPENDENT SCHOOL DI"
+    },
+    {
+     "court": "ared",
+     "date": "2024-07-08",
+     "docketId": null,
+     "docketNumber": "4:22-cv-00213",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "SIMPSON, ET AL v. HUTCHINSON, ET AL"
+    },
+    {
+     "court": "ohnd",
+     "date": "2024-07-11",
+     "docketId": null,
+     "docketNumber": "1:24-cv-01176",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "TJADEN v. GEAUGA COUNTY BOARD OF , ET AL"
+    },
+    {
+     "court": "gand",
+     "date": "2024-07-18",
+     "docketId": null,
+     "docketNumber": "1:20-cv-02921",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "ROSE, ET AL v. RAFFENSPERGER"
+    },
+    {
+     "court": "cand",
+     "date": "2024-08-01",
+     "docketId": null,
+     "docketNumber": "5:24-cv-04659",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "LOPES v. DURYEE, ET AL"
+    },
+    {
+     "court": "txnd",
+     "date": "2024-08-14",
+     "docketId": null,
+     "docketNumber": "3:22-cv-02012",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "RASKIN v. JENKINS, ET AL"
+    },
+    {
+     "court": "nywd",
+     "date": "2024-08-19",
+     "docketId": null,
+     "docketNumber": "1:21-cv-00982",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "MEADORS, ET AL v. ERIE COUNTY BOARD OF EL, ET AL"
+    },
+    {
+     "court": "flmd",
+     "date": "2024-08-23",
+     "docketId": null,
+     "docketNumber": "8:24-cv-02005",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "LICCIONE v. MARCUS, ET AL"
+    },
+    {
+     "court": "txwd",
+     "date": "2024-09-17",
+     "docketId": null,
+     "docketNumber": "1:24-cv-01095",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "BROWN, ET AL v. PAXTON, ET AL"
+    },
+    {
+     "court": "paed",
+     "date": "2024-10-05",
+     "docketId": null,
+     "docketNumber": "5:24-cv-05338",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MILLER v. COUNTY OF LANCASTER, ET AL"
+    },
+    {
+     "court": "wiwd",
+     "date": "2024-10-25",
+     "docketId": null,
+     "docketNumber": "3:24-cv-00751",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MCKINNEY, ET AL v. ELECTRONIC REGISTRATION, ET AL"
+    },
+    {
+     "court": "cand",
+     "date": "2024-10-28",
+     "docketId": null,
+     "docketNumber": "5:24-cv-07472",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "WASHELESKI, ET AL v. BLECHER"
+    },
+    {
+     "court": "gand",
+     "date": "2024-11-01",
+     "docketId": null,
+     "docketNumber": "1:24-cv-05034",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "FUTURE MADAM POTUS v. GEORGIA ELECTION DIVISI, ET AL"
+    },
+    {
+     "court": "alnd",
+     "date": "2024-11-01",
+     "docketId": null,
+     "docketNumber": "4:24-cv-01495",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "PRITCHETT, ET AL v. CITY OF ATTALLA, ALABAM, ET AL"
+    },
+    {
+     "court": "mnd",
+     "date": "2024-11-07",
+     "docketId": null,
+     "docketNumber": "0:24-cv-04145",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "COSON v. MN SECRETARY OF STATE, ET AL"
+    },
+    {
+     "court": "ksd",
+     "date": "2024-12-04",
+     "docketId": null,
+     "docketNumber": "2:21-cv-02253",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "VOTEAMERICA, ET AL v. SCHWAB, ET AL"
+    },
+    {
+     "court": "njd",
+     "date": "2024-12-10",
+     "docketId": null,
+     "docketNumber": "3:20-cv-08267",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "CONFORTI, ET AL v. HANLON, ET AL"
+    },
+    {
+     "court": "ilnd",
+     "date": "2025-01-13",
+     "docketId": null,
+     "docketNumber": "1:25-cv-00370",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MOSES v. THE INGALLS MEMORIAL HOSPITAL"
+    },
+    {
+     "court": "mowd",
+     "date": "2025-01-14",
+     "docketId": null,
+     "docketNumber": "6:25-cv-03009",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MACE v. ROBERTS, ET AL"
+    },
+    {
+     "court": "tnwd",
+     "date": "2025-03-31",
+     "docketId": null,
+     "docketNumber": "2:25-cv-02367",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "SHAW v. SHELBY COUNTY ELECTION , ET AL"
+    },
+    {
+     "court": "ndd",
+     "date": "2025-07-14",
+     "docketId": null,
+     "docketNumber": "3:22-cv-00022",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "TURTLE MOUNTAIN BAND OF, ET AL v. JAEGER, ET AL"
+    },
+    {
+     "court": "ksd",
+     "date": "2025-07-16",
+     "docketId": null,
+     "docketNumber": "2:25-cv-02383",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "VIANELLO v. PRAIRIE VILLAGE, KANSAS, CITY"
+    },
+    {
+     "court": "nmid",
+     "date": "2025-07-25",
+     "docketId": null,
+     "docketNumber": "1:25-cv-00006",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "OGO v. APATANG"
+    },
+    {
+     "court": "mied",
+     "date": "2025-07-28",
+     "docketId": null,
+     "docketNumber": "1:25-cv-12294",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "SHORT v. GRADY II"
+    },
+    {
+     "court": "azd",
+     "date": "2025-07-31",
+     "docketId": null,
+     "docketNumber": "2:25-cv-02722",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "PUBLIC INTEREST LEGAL FOUNDATI v. FONTES"
+    },
+    {
+     "court": "azd",
+     "date": "2025-08-06",
+     "docketId": null,
+     "docketNumber": "2:23-cv-02172",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "NO LABELS PARTY OF ARIZONA v. FONTES"
+    },
+    {
+     "court": "txwd",
+     "date": "2025-09-19",
+     "docketId": null,
+     "docketNumber": "5:21-cv-00844",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "LA UNION DEL PUEBLO ENT, ET AL v. ABBOTT, ET AL"
+    },
+    {
+     "court": "arwd",
+     "date": "2025-11-04",
+     "docketId": null,
+     "docketNumber": "5:20-cv-05193",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "ARKANSAS UNITED , ET AL v. THURSTON, ET AL"
+    },
+    {
+     "court": "alnd",
+     "date": "2025-11-07",
+     "docketId": null,
+     "docketNumber": "2:25-cv-01938",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MURRAY v. GOGGANS"
+    },
+    {
+     "court": "insd",
+     "date": "2025-11-21",
+     "docketId": null,
+     "docketNumber": "1:25-cv-02393",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "ESTATE OF TERESA MONTGOMERY, S v. HANCOCK COUNTY SHERIFF', ET AL"
+    },
+    {
+     "court": "dcd",
+     "date": "2025-12-30",
+     "docketId": null,
+     "docketNumber": "1:25-cv-04577",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "CHAPMAN v. KRISHNAMOORTHI, ET AL"
+    },
+    {
+     "court": "alnd",
+     "date": "2026-01-06",
+     "docketId": null,
+     "docketNumber": "5:26-cv-00026",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "RICHEY v. SIMPSON, ET AL"
+    },
+    {
+     "court": "vaed",
+     "date": "2026-01-12",
+     "docketId": null,
+     "docketNumber": "3:26-cv-00024",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "MANSHIP v. JOHNSON, ET AL"
+    },
+    {
+     "court": "gand",
+     "date": "2026-01-28",
+     "docketId": null,
+     "docketNumber": "1:22-cv-04259",
+     "reason": "The docket was opened before 2024 and was reopened, remanded or transferred in the period. Dockets are read by the date they were opened, from January 1, 2024.",
+     "title": "ANDREWS v. D'SOUZA, ET AL"
+    },
+    {
+     "court": "mad",
+     "date": "2026-01-29",
+     "docketId": null,
+     "docketNumber": "1:26-cv-10331",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "ALMEIDA v. JOHN DOE GOVERMENT ACTO, ET AL"
+    },
+    {
+     "court": "nynd",
+     "date": "2026-02-03",
+     "docketId": null,
+     "docketNumber": "1:26-cv-00178",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "SCHMIDT v. NEW YORK STATE BOARD OF, ET AL"
+    },
+    {
+     "court": "arwd",
+     "date": "2026-02-17",
+     "docketId": null,
+     "docketNumber": "2:26-cv-02016",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "BERRY, ET AL v. HUGHES, ET AL"
+    },
+    {
+     "court": "flnd",
+     "date": "2026-04-01",
+     "docketId": null,
+     "docketNumber": "4:26-cv-00150",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "GOTZ v. BYRD"
+    },
+    {
+     "court": "mnd",
+     "date": "2026-04-10",
+     "docketId": null,
+     "docketNumber": "0:26-cv-02218",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "DAYWITT v. TRUMP"
+    },
+    {
+     "court": "vid",
+     "date": "2026-04-15",
+     "docketId": null,
+     "docketNumber": "3:26-cv-00017",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "SMITH, ET AL v. FAWKES"
+    },
+    {
+     "court": "mowd",
+     "date": "2026-04-21",
+     "docketId": null,
+     "docketNumber": "2:26-cv-04083",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "STATE OF MISSOURI v. KOWALSKI"
+    },
+    {
+     "court": "njd",
+     "date": "2026-05-05",
+     "docketId": null,
+     "docketNumber": "2:26-cv-05057",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "DODD, ET AL v. MORRIS COUNTY DEMOCRATI, ET AL"
+    },
+    {
+     "court": "flnd",
+     "date": "2026-05-06",
+     "docketId": null,
+     "docketNumber": "4:26-cv-00218",
+     "reason": "The RECAP Archive does not list this docket under the nature of suit 441: it lacks the docket, or holds it without that label.",
+     "title": "GOTZ v. BYRD"
+    }
+   ],
+   "name": "Federal Judicial Center, Integrated Database",
+   "periodFrom": "2024-01-01",
+   "periodTo": "2026-06-30",
+   "publisher": "Federal Judicial Center",
+   "retrievedOn": "2026-11-23",
+   "ruleId": "eval-recall-1",
+   "scope": "Civil cases of the federal district courts filed, reopened or received from January 1, 2024 to June 30, 2026 that the clerk recorded under the nature of suit 441, Civil Rights: Voting. The database has a record for each time a case is opened or reopened; a docket is counted once here.",
+   "steps": [],
+   "strata": [
+    {
+     "dimension": "Year filed",
+     "rows": [
+      {
+       "count": 136,
+       "interval": {
+        "high": 0.8407,
+        "low": 0.7192
+       },
+       "label": "2024",
+       "of": 173,
+       "share": 0.7861
+      },
+      {
+       "count": 103,
+       "interval": {
+        "high": 0.9274,
+        "low": 0.8091
+       },
+       "label": "2025",
+       "of": 117,
+       "share": 0.8803
+      },
+      {
+       "count": 54,
+       "interval": {
+        "high": 0.8928,
+        "low": 0.7085
+       },
+       "label": "2026",
+       "of": 66,
+       "share": 0.8182
+      }
+     ]
+    },
+    {
+     "dimension": "How the case reached the docket",
+     "rows": [
+      {
+       "count": 276,
+       "interval": {
+        "high": 0.9105,
+        "low": 0.8383
+       },
+       "label": "Original proceeding",
+       "of": 314,
+       "share": 0.879
+      },
+      {
+       "count": 13,
+       "interval": {
+        "high": 0.9341,
+        "low": 0.5699
+       },
+       "label": "Removed from a state court",
+       "of": 16,
+       "share": 0.8125
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.2775,
+        "low": 0.0
+       },
+       "label": "Reinstated or reopened",
+       "of": 10,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.3543,
+        "low": 0.0
+       },
+       "label": "Remanded from a court of appeals",
+       "of": 7,
+       "share": 0.0
+      },
+      {
+       "count": 4,
+       "interval": {
+        "high": 0.9638,
+        "low": 0.3755
+       },
+       "label": "Transferred from another district",
+       "of": 5,
+       "share": 0.8
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.4899,
+        "low": 0.0
+       },
+       "label": "Second reopening",
+       "of": 4,
+       "share": 0.0
+      }
+     ]
+    }
+   ],
+   "url": "https://www.fjc.gov/research/idb"
+  },
+  {
+   "caveat": "The lookup was done by a program and has not been checked by hand: a case listed as not located may be in the archive under a title the search did not match.",
+   "definition": "Researchers read news, court records and trackers and listed the lawsuits they judged election-related, each with an issue category. The list does not depend on how a clerk labelled the case.",
+   "found": {
+    "count": 64,
+    "interval": {
+     "high": 0.5541,
+     "low": 0.3887
+    },
+    "of": 136,
+    "share": 0.4706
+   },
+   "id": "sdri-2024",
+   "listed": 136,
+   "matching": "Each case was looked up once in the RECAP Archive by its title, court and filing date (November 23, 2026), and the id of the docket found was recorded. A case counts as published when a published case carries that id.",
+   "missed": [
+    {
+     "court": null,
+     "date": "2024-07-11",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "America First Policy Institute v. Biden"
+    },
+    {
+     "court": null,
+     "date": "2024-02-05",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Aquino v. Hazleton Area School District"
+    },
+    {
+     "court": null,
+     "date": "2024-11-04",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Bailey v. Garland"
+    },
+    {
+     "court": null,
+     "date": "2024-10-14",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Bencomo v. Phoenix Union High School District No. 210"
+    },
+    {
+     "court": null,
+     "date": "2024-12-03",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Bird v. Mayorkas"
+    },
+    {
+     "court": null,
+     "date": "2024-04-29",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Brown v. Yost"
+    },
+    {
+     "court": null,
+     "date": "2024-03-07",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "California Council of the Blind v. Weber"
+    },
+    {
+     "court": null,
+     "date": "2024-09-30",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Coalition for Open Democracy v. Scanlan"
+    },
+    {
+     "court": null,
+     "date": "2024-10-17",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Democratic Congressional Campaign Committee v. FEC"
+    },
+    {
+     "court": null,
+     "date": "2024-10-03",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Drouilliard v. Roberts"
+    },
+    {
+     "court": null,
+     "date": "2024-10-31",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Gilbert v. Me. HHS"
+    },
+    {
+     "court": null,
+     "date": "2024-02-20",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Hoffman v. California"
+    },
+    {
+     "court": null,
+     "date": "2024-09-04",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Holley v. United States Department of Interior"
+    },
+    {
+     "court": null,
+     "date": "2024-04-22",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Jackson v. Michigan Secretary of State"
+    },
+    {
+     "court": null,
+     "date": "2024-05-06",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Judicial Watch, Inc. v. Weber"
+    },
+    {
+     "court": null,
+     "date": "2024-03-28",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "King v. Youngkin"
+    },
+    {
+     "court": null,
+     "date": "2024-09-30",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Lauters v. Nebraska Secretary of State"
+    },
+    {
+     "court": null,
+     "date": "2024-02-05",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Libertarian Party of Mississippi v. Wetzel (consolidated with Republican National Committee v. Wetzel)"
+    },
+    {
+     "court": null,
+     "date": "2024-04-08",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Maryland Election Integrity, LLC v. Maryland State Board of Elections"
+    },
+    {
+     "court": null,
+     "date": "2024-10-20",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "McCole v. Wisconsin Elections Commission"
+    },
+    {
+     "court": null,
+     "date": "2024-08-01",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Missouri v. Biden (Consolidated with State of Ashcroft v. Biden)"
+    },
+    {
+     "court": null,
+     "date": "2024-02-10",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Navajo Nation v. San Juan County"
+    },
+    {
+     "court": null,
+     "date": "2024-07-30",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "New Georgia Project v. Raffensperger"
+    },
+    {
+     "court": null,
+     "date": "2024-05-15",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Palo Pinto County Conservatives v. Long"
+    },
+    {
+     "court": null,
+     "date": "2024-03-14",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Public Interest Legal Foundation, Inc. v. Knapp"
+    },
+    {
+     "court": null,
+     "date": "2024-08-23",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Republican National Committee v. North Carolina State Bd. of Elections"
+    },
+    {
+     "court": null,
+     "date": "2024-08-25",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Sias v. Way"
+    },
+    {
+     "court": null,
+     "date": "2024-05-31",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Team Kennedy v. Berger"
+    },
+    {
+     "court": null,
+     "date": "2024-01-21",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Testerman v. New Hampshire Secretary of State"
+    },
+    {
+     "court": null,
+     "date": "2024-08-19",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "United Sovereign Americans v. Byrd"
+    },
+    {
+     "court": null,
+     "date": "2024-09-18",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Verhines v. Weber"
+    },
+    {
+     "court": null,
+     "date": "2024-05-28",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "Washow County v. DeJoy"
+    },
+    {
+     "court": null,
+     "date": "2024-09-25",
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No docket for it was found in the RECAP Archive when the list was looked up.",
+     "title": "West v. Pennsylvania Department of State"
+    },
+    {
+     "court": "azd",
+     "date": "2024-10-30",
+     "docketId": "69328001",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "1789 Foundation, Inc. v. Fontes"
+    },
+    {
+     "court": "moed",
+     "date": "2024-07-31",
+     "docketId": "69005300",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Ashcroft v. Biden"
+    },
+    {
+     "court": "gand",
+     "date": "2024-05-06",
+     "docketId": "68504492",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Barrow v. Hydrick"
+    },
+    {
+     "court": "kyed",
+     "date": "2024-07-21",
+     "docketId": "68976190",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Boone County Republican Party Executive Committee v. Wallace"
+    },
+    {
+     "court": "laed",
+     "date": "2024-05-29",
+     "docketId": "68817837",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Cangelosi v. Brag"
+    },
+    {
+     "court": "flnd",
+     "date": "2024-10-16",
+     "docketId": "69265836",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Floridians Protecting Freedom, Inc. v. Ladapo"
+    },
+    {
+     "court": "nced",
+     "date": "2024-08-22",
+     "docketId": "69067129",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Hogarth v. Bell"
+    },
+    {
+     "court": "txnd",
+     "date": "2024-12-05",
+     "docketId": "69446019",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Jefferson v. Abbott"
+    },
+    {
+     "court": "pamd",
+     "date": "2024-01-25",
+     "docketId": "68193172",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Keefer v. Biden"
+    },
+    {
+     "court": "txwd",
+     "date": "2024-04-17",
+     "docketId": "68447143",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "LIA Network v. City of Kerrville"
+    },
+    {
+     "court": "mad",
+     "date": "2024-02-28",
+     "docketId": "68297176",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Lay v. City of Lowell"
+    },
+    {
+     "court": "njd",
+     "date": "2024-01-04",
+     "docketId": "68137058",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Logan v. Garland"
+    },
+    {
+     "court": "paed",
+     "date": "2024-06-05",
+     "docketId": "68836628",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Mancini v. Delaware County"
+    },
+    {
+     "court": "flmd",
+     "date": "2024-04-10",
+     "docketId": "68422772",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Nord Hodges v. Passidomo"
+    },
+    {
+     "court": "ohsd",
+     "date": "2024-06-26",
+     "docketId": "68893223",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Opawl v. Yost"
+    },
+    {
+     "court": "nced",
+     "date": "2024-07-22",
+     "docketId": "68965936",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Ortiz v. North Carolina State Board of Elections"
+    },
+    {
+     "court": "dcd",
+     "date": "2024-03-08",
+     "docketId": "68326548",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Page v. Evans"
+    },
+    {
+     "court": "txnd",
+     "date": "2024-04-16",
+     "docketId": "68441535",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Palo Pinto County Conservatives v. Long"
+    },
+    {
+     "court": "pamd",
+     "date": "2024-09-30",
+     "docketId": "69217417",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Reschenthaler v. Schmidt"
+    },
+    {
+     "court": "alsd",
+     "date": "2024-09-27",
+     "docketId": "69179077",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "United States v. Alabama"
+    },
+    {
+     "court": "mad",
+     "date": "2024-08-06",
+     "docketId": "69020587",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Committee for Massachusetts Voter Identification Ballot Question v. Galvin"
+    },
+    {
+     "court": "ord",
+     "date": "2024-10-23",
+     "docketId": "69303762",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Judicial Watch, Inc. v. Griffin-Valade"
+    },
+    {
+     "court": "ilnd",
+     "date": "2024-03-04",
+     "docketId": "68312646",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Judicial Watch, Inc. v. Illinois State Board of Elections"
+    },
+    {
+     "court": "mnd",
+     "date": "2024-04-30",
+     "docketId": "68490547",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Public Interest Legal Foundation, Inc. v. Simon"
+    },
+    {
+     "court": "wiwd",
+     "date": "2024-04-29",
+     "docketId": "68487856",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Public Interest Legal Foundation, Inc. v. Wolfe"
+    },
+    {
+     "court": "pamd",
+     "date": "2024-02-19",
+     "docketId": "68281961",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Voter Reference Foundation v. Schmidt"
+    },
+    {
+     "court": "txwd",
+     "date": "2024-10-22",
+     "docketId": "69300671",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Attorney General of Texas v. Mayorkas"
+    },
+    {
+     "court": "flnd",
+     "date": "2024-10-16",
+     "docketId": "69271601",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Florida v. Department of Homeland Security"
+    },
+    {
+     "court": "moed",
+     "date": "2024-11-04",
+     "docketId": "69339942",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Missouri v. Garland"
+    },
+    {
+     "court": "ksd",
+     "date": "2024-08-13",
+     "docketId": "69041089",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Montana v. Biden"
+    },
+    {
+     "court": "ohsd",
+     "date": "2024-10-24",
+     "docketId": "69308267",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Ohio v. United States Department of Homeland Security"
+    },
+    {
+     "court": "txnd",
+     "date": "2024-11-04",
+     "docketId": "69342958",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Texas v. Garland"
+    },
+    {
+     "court": "ohsd",
+     "date": "2024-03-27",
+     "docketId": "68379861",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Brown v. Yost"
+    },
+    {
+     "court": "txwd",
+     "date": "2024-09-09",
+     "docketId": "69146874",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Greco v. City of Austin"
+    },
+    {
+     "court": "idd",
+     "date": "2024-02-12",
+     "docketId": "68245298",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Kennedy v. McGrane"
+    },
+    {
+     "court": "nmd",
+     "date": "2024-02-06",
+     "docketId": "68229726",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Marker v. New Mexico House of Representatives"
+    },
+    {
+     "court": "ohnd",
+     "date": "2024-04-02",
+     "docketId": "68401694",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Shabazz v. LaRose"
+    },
+    {
+     "court": "med",
+     "date": "2024-02-21",
+     "docketId": "68287069",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Team Kennedy v. Bellows"
+    },
+    {
+     "court": "txwd",
+     "date": "2024-09-17",
+     "docketId": "69167725",
+     "docketNumber": null,
+     "reason": "The archive holds it without a nature of suit. Dockets are selected by the nature of suit 441.",
+     "title": "Brown v. Paxton"
+    }
+   ],
+   "name": "State Democracy Research Initiative, Election-Litigation Data, federal filings of 2024",
+   "periodFrom": "2024-01-01",
+   "periodTo": "2024-12-31",
+   "publisher": "State Democracy Research Initiative, University of Wisconsin Law School (Miriam Seifter and Adam Sopko)",
+   "retrievedOn": "2026-11-23",
+   "ruleId": "eval-recall-1",
+   "scope": "The election-related lawsuits filed in federal courts in 2024 that the survey lists.",
+   "steps": [
+    {
+     "count": 103,
+     "interval": {
+      "high": 0.8217,
+      "low": 0.6789
+     },
+     "label": "Located as a district court docket in the RECAP Archive",
+     "of": 136,
+     "share": 0.7574
+    },
+    {
+     "count": 64,
+     "interval": {
+      "high": 0.7091,
+      "low": 0.5249
+     },
+     "label": "Published here, of those located",
+     "of": 103,
+     "share": 0.6214
+    }
+   ],
+   "strata": [
+    {
+     "dimension": "Issue category of the survey",
+     "rows": [
+      {
+       "count": 29,
+       "interval": {
+        "high": 0.684,
+        "low": 0.4234
+       },
+       "label": "Voter registration",
+       "of": 52,
+       "share": 0.5577
+      },
+      {
+       "count": 14,
+       "interval": {
+        "high": 0.6386,
+        "low": 0.3023
+       },
+       "label": "Administration",
+       "of": 30,
+       "share": 0.4667
+      },
+      {
+       "count": 8,
+       "interval": {
+        "high": 0.6372,
+        "low": 0.2314
+       },
+       "label": "Ballot access",
+       "of": 19,
+       "share": 0.4211
+      },
+      {
+       "count": 2,
+       "interval": {
+        "high": 0.5907,
+        "low": 0.0715
+       },
+       "label": "Election contest",
+       "of": 8,
+       "share": 0.25
+      },
+      {
+       "count": 3,
+       "interval": {
+        "high": 0.8124,
+        "low": 0.1876
+       },
+       "label": "Redistricting",
+       "of": 6,
+       "share": 0.5
+      },
+      {
+       "count": 1,
+       "interval": {
+        "high": 0.6245,
+        "low": 0.0362
+       },
+       "label": "Campaign finance",
+       "of": 5,
+       "share": 0.2
+      },
+      {
+       "count": 2,
+       "interval": {
+        "high": 0.7693,
+        "low": 0.1176
+       },
+       "label": "Vote by mail",
+       "of": 5,
+       "share": 0.4
+      },
+      {
+       "count": 1,
+       "interval": {
+        "high": 0.6994,
+        "low": 0.0456
+       },
+       "label": "Ballot measure",
+       "of": 4,
+       "share": 0.25
+      },
+      {
+       "count": 3,
+       "interval": {
+        "high": 0.9544,
+        "low": 0.3006
+       },
+       "label": "Suppression",
+       "of": 4,
+       "share": 0.75
+      },
+      {
+       "count": 1,
+       "interval": {
+        "high": 0.9055,
+        "low": 0.0945
+       },
+       "label": "Voter ID",
+       "of": 2,
+       "share": 0.5
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.7935,
+        "low": 0.0
+       },
+       "label": "Felon voting rights",
+       "of": 1,
+       "share": 0.0
+      }
+     ]
+    },
+    {
+     "dimension": "Nature of suit in the archive",
+     "rows": [
+      {
+       "count": 64,
+       "interval": {
+        "high": 1.0,
+        "low": 0.9434
+       },
+       "label": "441 Civil Rights: Voting",
+       "of": 64,
+       "share": 1.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.1611,
+        "low": 0.0
+       },
+       "label": "440 Civil Rights: Other",
+       "of": 20,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.3903,
+        "low": 0.0
+       },
+       "label": "890 Other Statutory Actions",
+       "of": 6,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.3903,
+        "low": 0.0
+       },
+       "label": "899 Administrative Procedure Act",
+       "of": 6,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.3903,
+        "low": 0.0
+       },
+       "label": "950 Constitutionality of State Statutes",
+       "of": 6,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.7935,
+        "low": 0.0
+       },
+       "label": "No nature of suit recorded",
+       "of": 1,
+       "share": 0.0
+      }
+     ]
+    }
+   ],
+   "url": "https://statedemocracy.law.wisc.edu/research/2025/election-litigation-data-2018-2020-2022-2024-state-and-federal-court-filings/"
+  },
+  {
+   "caveat": "The lookup was done by a program and has not been checked by hand. Counting every ambiguous title as not located understates the share located, and with it the share published.",
+   "definition": "The publisher's staff list the lawsuits they follow. The publisher takes a side in this litigation; the list is used here only as a list of cases, and none of its labels or outcomes are.",
+   "found": {
+    "count": 84,
+    "interval": {
+     "high": 0.6332,
+     "low": 0.4766
+    },
+    "of": 151,
+    "share": 0.5563
+   },
+   "id": "democracy-docket",
+   "listed": 151,
+   "matching": "Each case was looked up once in the RECAP Archive by its title and court (December 2, 2026). A docket id was recorded only when exactly one civil docket of that court and year carries the title; where two or more do, or none does, the case counts as not located. A case counts as published when a published case carries the recorded id.",
+   "missed": [
+    {
+     "court": "mied",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "American Civil Liberties Union of Michigan v. Does 1-6"
+    },
+    {
+     "court": "nyed",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "County of Nassau v. State of New York"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Democratic National Committee v. Trump"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Democratic National Committee v. Trump"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "District of Columbia v. Trump et al"
+    },
+    {
+     "court": "nced",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Griffin v. North Carolina Board of Elections"
+    },
+    {
+     "court": "nced",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Griffin v. North Carolina State Board of Elections"
+    },
+    {
+     "court": "nced",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Griffin v. North Carolina State Board of Elections (II)"
+    },
+    {
+     "court": "utd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Lyman v. Henderson"
+    },
+    {
+     "court": "paed",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Mancini v. Delaware County, Pennsylvania"
+    },
+    {
+     "court": "nyed",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "New York Republican State Committee v. State of New York"
+    },
+    {
+     "court": "nysd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "State of New York v. Trump"
+    },
+    {
+     "court": "txnd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "State of Texas v. Garland"
+    },
+    {
+     "court": "wawd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "State of Washington v. Trump"
+    },
+    {
+     "court": "gasd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Thurmond v. State Election Board"
+    },
+    {
+     "court": "nyed",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "United States of America v. Board of Elections of the State of New York"
+    },
+    {
+     "court": "paed",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "United States of America v. Commonwealth of Pennsylvania"
+    },
+    {
+     "court": "alsd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "United States of America v. State of Alabama"
+    },
+    {
+     "court": "wiwd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "United States of America v. Wisconsin Elections Commission"
+    },
+    {
+     "court": "wawd",
+     "date": null,
+     "docketId": null,
+     "docketNumber": null,
+     "reason": "No single docket could be assigned to it when the list was looked up: the search found no civil docket with this title in the court and year, or more than one.",
+     "title": "Washington v. Trump"
+    },
+    {
+     "court": "moed",
+     "date": null,
+     "docketId": "71658516",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (400 State Reapportionment). Dockets are selected by the nature of suit 441.",
+     "title": "Missouri General Assembly et al v. Glahn et al"
+    },
+    {
+     "court": "nhd",
+     "date": null,
+     "docketId": "70651853",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "\"Barbara\" et al v. Trump et al"
+    },
+    {
+     "court": "azd",
+     "date": null,
+     "docketId": "69328001",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "1789 Foundation v. Fontes"
+    },
+    {
+     "court": "moed",
+     "date": null,
+     "docketId": "69005300",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Ashcroft v. Biden"
+    },
+    {
+     "court": "flsd",
+     "date": null,
+     "docketId": "68557718",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Cubanos Pa'Lante v. Florida House of Representatives"
+    },
+    {
+     "court": "sdd",
+     "date": null,
+     "docketId": "69830302",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Dakotans for Health v. Johnson"
+    },
+    {
+     "court": "flnd",
+     "date": null,
+     "docketId": "70131497",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Florida Decides Healthcare v. Byrd"
+    },
+    {
+     "court": "nced",
+     "date": null,
+     "docketId": "69067129",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Hogarth v. Bell"
+    },
+    {
+     "court": "txwd",
+     "date": null,
+     "docketId": "71897961",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Jolt Initiative Inc. v. Paxton"
+    },
+    {
+     "court": "pamd",
+     "date": null,
+     "docketId": "68193172",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Keefer v. Biden"
+    },
+    {
+     "court": "arwd",
+     "date": null,
+     "docketId": "69919853",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "League of Women Voters of Arkansas v. Jester"
+    },
+    {
+     "court": "nynd",
+     "date": null,
+     "docketId": "71675460",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "NY Citizens Audit Civic Fund v. James"
+    },
+    {
+     "court": "flmd",
+     "date": null,
+     "docketId": "68422772",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Nord Hodges v. Passidomo"
+    },
+    {
+     "court": "pamd",
+     "date": null,
+     "docketId": "69217417",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Reschenthaler v. Schmidt"
+    },
+    {
+     "court": "nyed",
+     "date": null,
+     "docketId": "71770754",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (440 Civil Rights: Other). Dockets are selected by the nature of suit 441.",
+     "title": "Williams et al v. Board of Elections of the State of New York et al"
+    },
+    {
+     "court": "utd",
+     "date": null,
+     "docketId": "71644146",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (470 Racketeer/Corrupt Organization). Dockets are selected by the nature of suit 441.",
+     "title": "Halvorsen et al v. Cox et al"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": "69624836",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Dellinger v. Bessent"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": "69631849",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Harris v. Bessent"
+    },
+    {
+     "court": "ord",
+     "date": null,
+     "docketId": "69303762",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Judicial Watch v. Griffin-Valade"
+    },
+    {
+     "court": "ilnd",
+     "date": null,
+     "docketId": "68312646",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Judicial Watch v. Illinois State Board of Elections"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": "71499795",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "League of Women Voters et al v. U.S. Department of Homeland Security et al"
+    },
+    {
+     "court": "mdd",
+     "date": null,
+     "docketId": "68317496",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Maryland Election Integrity v. Maryland State Board of Elections"
+    },
+    {
+     "court": "scd",
+     "date": null,
+     "docketId": "68344770",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Public Interest Legal Foundation v. Knapp"
+    },
+    {
+     "court": "mnd",
+     "date": null,
+     "docketId": "68490547",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Public Interest Legal Foundation v. Simon"
+    },
+    {
+     "court": "wiwd",
+     "date": null,
+     "docketId": "68487856",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Public Interest Legal Foundation v. Wolfe"
+    },
+    {
+     "court": "insd",
+     "date": null,
+     "docketId": "69903568",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "State of Indiana v. Department of Homeland Security"
+    },
+    {
+     "court": "mad",
+     "date": null,
+     "docketId": "69020587",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "The Committee for Massachusetts Voter Identification Ballot Question v. Galvin"
+    },
+    {
+     "court": "flmd",
+     "date": null,
+     "docketId": "71353803",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "University of South Florida College Republicans et al v. Lutnick et al"
+    },
+    {
+     "court": "pamd",
+     "date": null,
+     "docketId": "68281961",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Voter Reference Foundation v. Schmidt"
+    },
+    {
+     "court": "nvd",
+     "date": null,
+     "docketId": "68710230",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (890 Other Statutory Actions). Dockets are selected by the nature of suit 441.",
+     "title": "Washoe County v. DeJoy"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": "69607077",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Alliance for Retired Americans v. Bessent"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": "69613359",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "American Federation of Labor and Congress of Industrial Organizations v. Department of Labor"
+    },
+    {
+     "court": "mdd",
+     "date": null,
+     "docketId": "71891909",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "National Council of Jewish Women v. U.S. Citizenship and Immigration Services"
+    },
+    {
+     "court": "dcd",
+     "date": null,
+     "docketId": "69801190",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "Slaughter v. Trump"
+    },
+    {
+     "court": "flnd",
+     "date": null,
+     "docketId": "69271601",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Florida v. Department of Homeland Security"
+    },
+    {
+     "court": "ilnd",
+     "date": null,
+     "docketId": "71559895",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Illinois et al v. Trump et al"
+    },
+    {
+     "court": "moed",
+     "date": null,
+     "docketId": "69006730",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Missouri v. Biden"
+    },
+    {
+     "court": "moed",
+     "date": null,
+     "docketId": "69339942",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Missouri v. Garland"
+    },
+    {
+     "court": "ksd",
+     "date": null,
+     "docketId": "69041089",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Montana v. Biden"
+    },
+    {
+     "court": "rid",
+     "date": null,
+     "docketId": "69653831",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of New York v. Trump"
+    },
+    {
+     "court": "ohsd",
+     "date": null,
+     "docketId": "69308267",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Ohio vs. United States Department of Homeland Security"
+    },
+    {
+     "court": "ord",
+     "date": null,
+     "docketId": "71481149",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "State of Oregon v. Trump"
+    },
+    {
+     "court": "txwd",
+     "date": null,
+     "docketId": "69300671",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (899 Administrative Procedure Act). Dockets are selected by the nature of suit 441.",
+     "title": "The Attorney General of Texas v. Mayorkas"
+    },
+    {
+     "court": "wiwd",
+     "date": null,
+     "docketId": "69446056",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "Republican Party of Wisconsin v. Evers"
+    },
+    {
+     "court": "lawd",
+     "date": null,
+     "docketId": "69558068",
+     "docketNumber": null,
+     "reason": "The archive holds it under another nature of suit (950 Constitutionality of State Statutes). Dockets are selected by the nature of suit 441.",
+     "title": "State of Louisiana v. United States Department of Commerce"
+    },
+    {
+     "court": "txwd",
+     "date": null,
+     "docketId": "69167725",
+     "docketNumber": null,
+     "reason": "The archive holds it without a nature of suit. Dockets are selected by the nature of suit 441.",
+     "title": "Brown v. Paxton"
+    },
+    {
+     "court": "azd",
+     "date": null,
+     "docketId": "70989886",
+     "docketNumber": null,
+     "reason": "The archive holds it without a nature of suit. Dockets are selected by the nature of suit 441.",
+     "title": "Public Interest Legal Foundation v. Fontes"
+    }
+   ],
+   "name": "Democracy Docket, case database, cases of 2024 and 2025",
+   "periodFrom": "2024-01-01",
+   "periodTo": "2025-12-31",
+   "publisher": "Democracy Docket",
+   "retrievedOn": "2026-12-02",
+   "ruleId": "eval-recall-1",
+   "scope": "The cases of 2024 and 2025 in the publisher's database of voting and election lawsuits that it places in a federal district court. Its cases in state courts and in appellate courts are left out, because the archive holds no dockets for them.",
+   "steps": [
+    {
+     "count": 131,
+     "interval": {
+      "high": 0.9126,
+      "low": 0.8043
+     },
+     "label": "Located as a district court docket in the RECAP Archive",
+     "of": 151,
+     "share": 0.8675
+    },
+    {
+     "count": 84,
+     "interval": {
+      "high": 0.7183,
+      "low": 0.5561
+     },
+     "label": "Published here, of those located",
+     "of": 131,
+     "share": 0.6412
+    }
+   ],
+   "strata": [
+    {
+     "dimension": "Year",
+     "rows": [
+      {
+       "count": 53,
+       "interval": {
+        "high": 0.712,
+        "low": 0.5106
+       },
+       "label": "2024",
+       "of": 86,
+       "share": 0.6163
+      },
+      {
+       "count": 31,
+       "interval": {
+        "high": 0.5962,
+        "low": 0.3602
+       },
+       "label": "2025",
+       "of": 65,
+       "share": 0.4769
+      }
+     ]
+    },
+    {
+     "dimension": "Nature of suit in the archive",
+     "rows": [
+      {
+       "count": 84,
+       "interval": {
+        "high": 1.0,
+        "low": 0.9563
+       },
+       "label": "441 Civil Rights: Voting",
+       "of": 84,
+       "share": 1.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.2153,
+        "low": 0.0
+       },
+       "label": "440 Civil Rights: Other",
+       "of": 14,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.2153,
+        "low": 0.0
+       },
+       "label": "890 Other Statutory Actions",
+       "of": 14,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.2281,
+        "low": 0.0
+       },
+       "label": "899 Administrative Procedure Act",
+       "of": 13,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.6576,
+        "low": 0.0
+       },
+       "label": "950 Constitutionality of State Statutes",
+       "of": 2,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.6576,
+        "low": 0.0
+       },
+       "label": "No nature of suit recorded",
+       "of": 2,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.7935,
+        "low": 0.0
+       },
+       "label": "400 State Reapportionment",
+       "of": 1,
+       "share": 0.0
+      },
+      {
+       "count": 0,
+       "interval": {
+        "high": 0.7935,
+        "low": 0.0
+       },
+       "label": "470 Racketeer/Corrupt Organization",
+       "of": 1,
+       "share": 0.0
+      }
+     ]
+    }
+   ],
+   "url": "https://www.democracydocket.com/cases/"
+  }
+ ]
+}
