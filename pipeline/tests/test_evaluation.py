@@ -123,7 +123,9 @@ def test_a_looked_up_list_counts_a_case_only_by_its_docket_id(tmp_path):
     root = release(tmp_path, [district_case("100", "wiwd", "3:24-cv-00001"), {**district_case("999", "azd", "2:24-cv-00002"), "caseName": "Synthetic Gamma v. Delta"}])
     [sdri] = evaluation.build(root, seeds(tmp_path, sdri_2024_federal=rows), "2026-01-01T00:00:00Z")["references"]
     assert sdri["listed"] == 5 and sdri["found"]["count"] == 1
-    assert [(step["count"], step["of"]) for step in sdri["steps"]] == [(4, 5), (1, 4)]
+    assert [(step["count"], step["of"]) for step in sdri["steps"]] == [(4, 5), (2, 4), (1, 4)]
+    # The clerk's label: Alpha carries the code, Epsilon the words alone; Gamma is 440 and Eta has none.
+    assert sdri["steps"][1]["label"] == evaluation.LABEL_STEP
     reasons = {m["title"]: m["reason"] for m in sdri["missed"]}
     assert "440 Civil Rights: Other" in reasons["Synthetic Gamma v. Delta"]
     assert reasons["Synthetic Epsilon v. Zeta"] == evaluation.MISSED_VOTING_LABEL  # the words without the code are the same label
