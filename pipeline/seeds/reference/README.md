@@ -29,3 +29,9 @@ comparison goes by the docket id alone; the recorded nature of suit only explain
 Add the file, add an entry to `REFERENCES` in `dhq/evaluation.py` (who compiled the list, what it holds, who decides
 what is on it, how its rows are matched and what the figure cannot show), and run `python -m tools.evaluate --print`
 from `pipeline/`. `pipeline/tests/test_evaluation.py` checks that every list adds up.
+
+## Corrections by hand
+
+| Date | List | Row | Correction |
+|---|---|---|---|
+| 2026-12-02 | `sdri_2024_federal.csv` | United States v. Alabama (2024) | The lookup had recorded RECAP docket 69179077, which is *Mitchell v. State of Alabama* (S.D. Ala. 1:24-cv-00344), another case. The id was removed; the case now counts as not located. Found when every located case filed under a label other than 441 in both title lists (86 rows) was compared with the case name of its docket; the other 85 named the listed case. One docket (Palo Pinto County Conservatives v. Long) no longer resolves in the archive and was left as recorded. |
