@@ -276,6 +276,17 @@ great deal of litigation.
 
 ## Not proved
 
+- **How often the rules are right has not been measured.** The evaluation page
+  compares the published cases with three outside lists, which measures what is
+  missing. Whether a selected case is an election case, and whether an assigned
+  tag fits, can only be judged by a reader. The audit page records such
+  judgments, and none has been recorded yet. See [EVALUATION.md](EVALUATION.md).
+- **Two of the three outside lists were matched by a program.** The lists of the
+  State Democracy Research Initiative and of Democracy Docket give titles. Each
+  title was looked up in the RECAP Archive once and the docket id found was
+  recorded; nobody has checked the lookups by hand. State courts and legislation
+  are measured against no list.
+
 - **Scheduled ingestion not yet run.** The site is published on GitHub Pages, and
   the CI and deploy workflows have run on GitHub, but the scheduled ingestion
   workflow has not run there yet. Treat its first runs as a test and watch their

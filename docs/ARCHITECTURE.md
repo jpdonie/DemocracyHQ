@@ -51,6 +51,7 @@ a schedule, commits the changed JSON and redeploys the site to GitHub Pages.
 | `redistricting.json` | Which states have new congressional boundaries for 2026 and the Bureau's statement that all others are unchanged, both quoted from the Census Bureau, and a land-area check of the unchanged districts |
 | `government.json` | Who holds office: for the United States and each of the fifty states the executive (name, party, the day the current term began), each chamber with its number of seats, the members a source lists by party label and group, the vacant seats, the party with more than half of the seats, and which party holds the government under rule `party-trifecta-1`. Every part names its source and the day it was read |
 | `state-legislation/index.json`, `state-legislation/<state>.json` | The election measures of the other state legislatures, read from Open States: the index the lists read, and one file per state with each measure's actions, sponsors and text versions, which its page reads |
+| `evaluation.json` | How much of each outside list of election cases is published (count, share, Wilson interval, the steps at which cases drop out, every case not found with its reason), and a summary of each reader's audit with the agreement between readers. See [EVALUATION.md](EVALUATION.md) |
 
 Nothing else may be in the folder. `scripts/validate-data.mjs` lists the whole
 tree and fails on any file that is not a `.json` file the data refers to, because

@@ -27,6 +27,8 @@ import type { MapPadding } from './components/MapView';
 import { ErrorNote, Icon, Loading } from './components/ui';
 import { AboutPage } from './features/about/AboutPage';
 import { CourtPage } from './features/courts/CourtPage';
+import { AuditPage } from './features/evaluation/AuditPage';
+import { EvaluationPage } from './features/evaluation/EvaluationPage';
 import { CourtsOverview } from './features/courts/CourtsOverview';
 import { FederalWorkspace } from './features/federal/FederalWorkspace';
 import { HomePanel } from './features/geography/HomePanel';
@@ -54,6 +56,8 @@ export type View =
   | { name: 'court'; id: string }
   | { name: 'sources' }
   | { name: 'about' }
+  | { name: 'evaluation' }
+  | { name: 'audit' }
   | { name: 'watchlist' }
   | { name: 'pack'; kind: string | undefined; id: string | undefined }
   | { name: 'notfound' };
@@ -77,12 +81,13 @@ export function resolveView(route: Route): View {
   if (a === 'court') return b && isCourtId(b) ? { name: 'court', id: b } : { name: 'notfound' };
   if (a === 'sources') return { name: 'sources' };
   if (a === 'about') return { name: 'about' };
+  if (a === 'evaluation') return !b ? { name: 'evaluation' } : b === 'audit' && !c ? { name: 'audit' } : { name: 'notfound' };
   if (a === 'watchlist') return { name: 'watchlist' };
   if (a === 'pack') return { name: 'pack', kind: b, id: c };
   return { name: 'notfound' };
 }
 
-const WIDE: ReadonlySet<View['name']> = new Set(['compare', 'sources', 'about', 'watchlist', 'pack']);
+const WIDE: ReadonlySet<View['name']> = new Set(['compare', 'sources', 'about', 'evaluation', 'audit', 'watchlist', 'pack']);
 
 /**
  * The map stack (MapLibre, its worker and the boundary files) is loaded with the first view that shows the map, so a
@@ -194,6 +199,7 @@ function MoreMenu({ view, route }: { view: View; route: Route }) {
     <details className="topnav-more" ref={ref} onKeyDown={onKeyDown} onBlur={onBlur}>
       <summary>More<span className="sr-only"> pages</span><Icon name="down" /></summary>
       <nav aria-label="Other pages" onClick={close}>
+        <a href={buildHash(['evaluation'])} aria-current={view.name === 'evaluation' || view.name === 'audit' ? 'page' : undefined}>Evaluation</a>
         <a href={buildHash(['watchlist'])} aria-current={view.name === 'watchlist' ? 'page' : undefined}>Watchlist</a>
         <a href={buildHash(['about'])} aria-current={view.name === 'about' ? 'page' : undefined}>About and corrections</a>
       </nav>
@@ -484,6 +490,8 @@ function Shell() {
     else if (view.name === 'redistricting') title = 'Districts and boundaries';
     else if (view.name === 'sources') title = 'Data sources and methodology';
     else if (view.name === 'about') title = 'About';
+    else if (view.name === 'evaluation') title = 'Evaluation: completeness and correctness';
+    else if (view.name === 'audit') title = 'Audit a sample';
     else if (view.name === 'watchlist') title = 'Watchlist';
     else if (view.name === 'pack') title = packTitle(view, cases, bills?.bills, geo);
     else if (view.name === 'notfound') title = 'Page not found';
@@ -505,6 +513,8 @@ function Shell() {
     case 'court': panel = <CourtPage id={view.id} />; break;
     case 'sources': panel = <SourcesPage route={route} />; break;
     case 'about': panel = <AboutPage route={route} />; break;
+    case 'evaluation': panel = <EvaluationPage route={route} />; break;
+    case 'audit': panel = <AuditPage route={route} />; break;
     case 'watchlist': panel = <WatchlistPage />; break;
     case 'pack': panel = <PackView kind={view.kind} id={view.id} />; break;
     default:
@@ -562,6 +572,7 @@ function Shell() {
         ) : (
           <nav className="topnav-meta" aria-label="About this site">
             <a href={buildHash(['sources'])} aria-current={view.name === 'sources' ? 'page' : undefined}>Data and methodology</a>
+            <a href={buildHash(['evaluation'])} aria-current={view.name === 'evaluation' || view.name === 'audit' ? 'page' : undefined}>Evaluation</a>
             <a href={buildHash(['watchlist'])} aria-current={view.name === 'watchlist' ? 'page' : undefined}>Watchlist</a>
             <a href={buildHash(['about'])} aria-current={view.name === 'about' ? 'page' : undefined}>About</a>
             {REPO_URL

@@ -800,6 +800,16 @@
    "appliesTo": "the United States and the fifty states",
    "description": "When a government is shown as held by one party. It is, when the President or the governor is of that party and every chamber is shown in that party's colour under rule party-seats-1. Any other combination is shown as divided. A government with a part no source was read for, with a chamber whose list of members does not fit its number of seats, or with a chamber elected without party labels (the Nebraska Legislature), is shown as not determined.",
    "ruleId": "party-trifecta-1"
+  },
+  {
+   "appliesTo": "How much of an outside list of election cases is published here",
+   "description": "Lists of election cases compiled by others are kept with the pipeline, each row with the court and docket number or with the id of the docket in the RECAP Archive. On every release each list is compared with the cases of the district and state courts about to be published. A case counts as found only when a published case has the same court, year and sequence number of the docket number, or the same docket id. No title is compared at that point; where a list gave titles only, each title was looked up in the archive once and the id found was recorded with the date of the lookup. Every share is published with its Wilson score interval at 95 percent, which describes sampling error only, and every case not found is listed with the reason a program can give.",
+   "ruleId": "eval-recall-1"
+  },
+  {
+   "appliesTo": "What a reader found when checking the output of a rule by hand",
+   "description": "The audit page draws a random sample, by a seed the reader chooses, of the cases a selection rule included or of the issue tags a tag rule assigned, and asks one question about each: whether the case concerns the law of public elections, or whether the tag fits. The reader answers yes, no or cannot tell from the record. The export is a file; a maintainer adds it to pipeline/seeds/audits, and the next release publishes its counts under the name the reader gave. The share confirmed is yes out of yes and no, with its Wilson interval. Two audits of the same task that judged at least 10 of the same items are compared: the share of items they answered alike, and Cohen's kappa. An audit measures only items a rule selected, so it says nothing about what a rule missed, and the reader knows that every item was selected.",
+   "ruleId": "eval-audit-1"
   }
  ]
 }

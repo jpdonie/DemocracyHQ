@@ -112,6 +112,8 @@ const READING_VIEWS = [
   [`#/laws/${BILL.id}`, BILL.heading],
   [`#/laws/${BILL.id}/compare?from=${BILL.from}&to=${BILL.to}`, `Compare text versions: ${BILL.heading}`],
   ['#/sources', 'Data sources and methodology'],
+  ['#/evaluation', 'How complete, and how correct?'],
+  ['#/evaluation/audit', 'Check a sample yourself'],
   ['#/place/state:06', 'California'],
   [`#/pack/bill/${BILL.id}`, /AB 604/],
   ['#/pack/place/state:06', 'California'],
@@ -228,6 +230,8 @@ test.describe('Phone layout, details', () => {
     await page.keyboard.press('Enter');
     const menu = page.getByRole('navigation', { name: 'Other pages' });
     await expect(menu).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(menu.getByRole('link', { name: 'Evaluation' })).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(menu.getByRole('link', { name: 'Watchlist' })).toBeFocused();
     await page.keyboard.press('Tab');

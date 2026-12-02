@@ -191,7 +191,8 @@ src/                 the website (React, TypeScript, MapLibre GL JS)
 public/data/         the published dataset (written by the pipeline)
 pipeline/            the data pipeline (Python)
   dhq/adapters/      one module per source
-  seeds/             the hand-curated case list and link list, with their evidence
+  seeds/             the hand-curated case list and link list, with their evidence;
+                     the outside lists (reference/) and readers' audits (audits/) the evaluation rests on
   tests/             pipeline tests (synthetic fixtures; a few also check the real seed files)
   tools/             hand-run checks: published dockets against the Court, and a link sample
 tests/unit/          unit tests for the site logic (synthetic fixtures; a few also read public/data)
@@ -208,6 +209,7 @@ docs/                research, architecture, sources, validation, limits
 - [Architecture](docs/ARCHITECTURE.md): how the site and the pipeline fit together
 - [Data sources](docs/DATA_SOURCES.md): every source, its terms and its limits
 - [Data validation report](docs/DATA_VALIDATION_REPORT.md): what was checked against the sources, and the results
+- [Evaluation](docs/EVALUATION.md): completeness measured against outside lists, and readers' audits of the rules
 - [The federal level](docs/FEDERAL_LEVEL.md): Congress, the courts of appeals and the circuits
 - [Known limitations](docs/KNOWN_LIMITATIONS.md): what does not work, is not covered or is not verified
 - [Deployment](docs/DEPLOYMENT.md): GitHub Pages, scheduled ingestion, secrets

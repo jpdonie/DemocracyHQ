@@ -1171,3 +1171,91 @@ export type Government = z.infer<typeof GovernmentSchema>;
 
 export const GovernmentFileSchema = z.object({ generatedAt: isoDateTime, governments: z.array(GovernmentSchema) });
 export type GovernmentFile = z.infer<typeof GovernmentFileSchema>;
+
+/* ---------- evaluation: completeness against outside lists, and readers' audits ---------- */
+
+const ShareIntervalSchema = z.object({ low: z.number().min(0).max(1), high: z.number().min(0).max(1) });
+/** A count out of a total, with its share and the Wilson interval of the share (both null when the total is 0). */
+export const ProportionSchema = z.object({
+  count: z.number().int().nonnegative(),
+  of: z.number().int().nonnegative(),
+  share: z.number().min(0).max(1).nullable(),
+  interval: ShareIntervalSchema.nullable(),
+});
+export type Proportion = z.infer<typeof ProportionSchema>;
+
+export const ReferenceMissSchema = z.object({
+  title: z.string().min(1),
+  court: z.string().nullable(),
+  docketNumber: z.string().nullable(),
+  date: isoDate.nullable(),
+  /** The id of the docket in the RECAP Archive, where the lookup found one. */
+  docketId: z.string().regex(/^[0-9]+$/).nullable(),
+  reason: z.string().min(1),
+});
+export type ReferenceMiss = z.infer<typeof ReferenceMissSchema>;
+
+export const ReferenceListSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  ruleId: z.string(),
+  name: z.string().min(1),
+  publisher: z.string().min(1),
+  url: httpsUrl,
+  scope: z.string().min(1),
+  definition: z.string().min(1),
+  matching: z.string().min(1),
+  caveat: z.string().min(1),
+  periodFrom: isoDate,
+  periodTo: isoDate,
+  retrievedOn: isoDate,
+  listed: z.number().int().nonnegative(),
+  /** Where the cases of a list drop out on the way to this site, in order. Empty for a list compared in one step. */
+  steps: z.array(ProportionSchema.extend({ label: z.string().min(1) })),
+  found: ProportionSchema,
+  strata: z.array(z.object({ dimension: z.string().min(1), rows: z.array(ProportionSchema.extend({ label: z.string().min(1) })) })),
+  missed: z.array(ReferenceMissSchema),
+});
+export type ReferenceList = z.infer<typeof ReferenceListSchema>;
+
+export const AUDIT_TASKS = ['selection', 'tags'] as const;
+export type AuditTask = (typeof AUDIT_TASKS)[number];
+
+export const AuditSummarySchema = z.object({
+  id: z.string().min(1),
+  ruleId: z.string(),
+  task: z.enum(AUDIT_TASKS),
+  annotator: z.string().min(1),
+  role: z.string().nullable(),
+  finishedAt: isoDateTime,
+  release: z.string().nullable(),
+  seed: z.string().nullable(),
+  population: z.number().int().positive().nullable(),
+  judged: z.number().int().positive(),
+  yes: z.number().int().nonnegative(),
+  no: z.number().int().nonnegative(),
+  unsure: z.number().int().nonnegative(),
+  confirmed: ProportionSchema,
+});
+export type AuditSummary = z.infer<typeof AuditSummarySchema>;
+
+export const EvaluationFileSchema = z.object({
+  generatedAt: isoDateTime,
+  interval: z.object({ level: z.literal(0.95), method: z.literal('wilson') }),
+  publishedDistrictAndStateCases: z.number().int().nonnegative(),
+  references: z.array(ReferenceListSchema),
+  audits: z.object({
+    ruleId: z.string(),
+    schema: z.literal('dhq-audit-1'),
+    minSharedItems: z.number().int().positive(),
+    audits: z.array(AuditSummarySchema),
+    comparisons: z.array(z.object({
+      task: z.enum(AUDIT_TASKS),
+      first: z.string(),
+      second: z.string(),
+      shared: z.number().int().positive(),
+      agreed: ProportionSchema,
+      kappa: z.number().min(-1).max(1).nullable(),
+    })),
+  }),
+});
+export type EvaluationFile = z.infer<typeof EvaluationFileSchema>;

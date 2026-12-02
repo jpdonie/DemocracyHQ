@@ -10,7 +10,7 @@ import type { FeatureCollection, Geometry } from 'geojson';
 import type { z } from 'zod';
 import {
   BillIndexSchema, CaseIndexSchema, CIRCUIT_CASE_ID_PATTERN, CircuitIndexSchema, CircuitsFileSchema, ClassificationFileSchema, CountyCdSchema,
-  CourtsFileSchema, DECISION_CASE_ID_PATTERN, DecisionIndexSchema, EventsFileSchema, FederalBillIndexSchema, GeoIndexSchema, GovernmentFileSchema, LegalCaseSchema, LegislativeInstrumentSchema, ManifestSchema,
+  CourtsFileSchema, DECISION_CASE_ID_PATTERN, EvaluationFileSchema, DecisionIndexSchema, EventsFileSchema, FederalBillIndexSchema, GeoIndexSchema, GovernmentFileSchema, LegalCaseSchema, LegislativeInstrumentSchema, ManifestSchema,
   PopulationFileSchema, RedistrictingFileSchema, RelationshipFileSchema, SourcesFileSchema, StateLegislationIndexSchema, StateMeasureFileSchema, US_BILL_ID_PATTERN, VersionTextSchema,
   type Layer, type Manifest,
 } from '../types/schemas';
@@ -117,6 +117,8 @@ export async function checkForNewRelease(fetchImpl: typeof fetch = fetch): Promi
   }
 }
 export const loadSources = loader('sources.json', SourcesFileSchema);
+/** Completeness against outside lists and readers' audits. Requested only by the evaluation pages. */
+export const loadEvaluation = loader('evaluation.json', EvaluationFileSchema);
 export const loadGeoIndex = loader('geo/index.json', GeoIndexSchema);
 export const loadCountyCd = loader('geo/county_cd119.json', CountyCdSchema);
 export const loadRedistricting = loader('redistricting.json', RedistrictingFileSchema);
