@@ -195,11 +195,18 @@ def _nature_label(value: str) -> str:
     return value
 
 
+#: The step that shows how much of a researcher's or tracker's list the clerk's label covers at all.
+LABEL_STEP = "Filed under the nature of suit 441, Civil Rights: Voting, of those located"
+
+
 def _by_docket_id(rows: List[Dict[str, str]], published: Published, *, date_field: str, extra: Optional[tuple[str, str]] = None, not_located: Optional[str] = None) -> dict:
     """A list whose rows were looked up in the RECAP Archive once: listed, located there, published here."""
     located = [row for row in rows if row["cl_docket_id"]]
     hits = {id(row): row["cl_docket_id"] in published.by_docket_id for row in rows}
     found = sum(hits.values())
+    # How many of the located cases the clerk filed under the label the district court dockets are selected by. Where
+    # this share and the share published agree, the label alone explains what is missing among the located cases.
+    voting = sum(1 for row in located if _nature_label(row["cl_nature_of_suit"]).startswith("441"))
     missed = []
     for row in rows:
         if hits[id(row)]:
@@ -221,6 +228,7 @@ def _by_docket_id(rows: List[Dict[str, str]], published: Published, *, date_fiel
     return {
         "listed": len(rows),
         "steps": [{"label": "Located as a district court docket in the RECAP Archive", **proportion(len(located), len(rows))},
+                  {"label": LABEL_STEP, **proportion(voting, len(located))},
                   {"label": "Published here, of those located", **proportion(found, len(located))}],
         "found": proportion(found, len(rows)),
         "strata": strata,

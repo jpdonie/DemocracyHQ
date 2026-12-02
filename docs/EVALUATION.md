@@ -61,7 +61,9 @@ counted once, by its earliest record.
 
 For each list: the cases listed, the cases found, the share with its interval,
 the steps at which cases drop out (not in the archive; in the archive under
-another label), the share by year or by issue category, and every case not found
+another label; for the two lists that give titles, the share of the cases
+located that the clerk filed under 441 at all, which shows how much of the gap
+the label alone explains), the share by year or by issue category, and every case not found
 with the reason a program can give for it.
 
 ### The interval
