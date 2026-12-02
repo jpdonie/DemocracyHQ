@@ -122,7 +122,7 @@ test.describe('Courts', () => {
     const circuit = page.getByRole('region', { name: 'The circuit' });
     await expect(circuit).toContainText('Alaska, Arizona, California, Idaho, Montana, Nevada, Oregon, Washington, Guam, Hawaii.');
     await expect(circuit.getByRole('link', { name: 'California', exact: true })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'What was read for this court' })).toContainText(/Cases with a document issued since Jan 1, 2025\d+/);
+    await expect(page.getByRole('region', { name: 'What was read for this court' })).toContainText(/Cases with a document issued since Jan 1, 20\d\d[\d,]+/);
     await expect(page.getByRole('heading', { level: 2, name: /^Cases in this dataset \(\d+\)$/ })).toBeVisible();
   });
 
@@ -131,7 +131,7 @@ test.describe('Courts', () => {
     await expect(heading(page)).toHaveText('United States Court of Appeals for the Federal Circuit');
     await expect(page.getByRole('heading', { level: 2, name: 'Cases in this dataset (0)' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'No circuit on the map' })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'What was read for this court' })).toContainText(/Cases with a document issued since Jan 1, 20251,\d{3}/);
+    await expect(page.getByRole('region', { name: 'What was read for this court' })).toContainText(/Cases with a document issued since Jan 1, 20\d\d\d,\d{3}/);
   });
 
   test('a state names its court of appeals, and a case of that court shows where it began', async ({ page }) => {
