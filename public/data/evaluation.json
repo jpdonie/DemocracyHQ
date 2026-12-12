@@ -6,12 +6,12 @@
   "ruleId": "eval-audit-1",
   "schema": "dhq-audit-1"
  },
- "generatedAt": "2026-12-11T03:38:46Z",
+ "generatedAt": "2026-12-12T03:30:22Z",
  "interval": {
   "level": 0.95,
   "method": "wilson"
  },
- "publishedDistrictAndStateCases": 571,
+ "publishedDistrictAndStateCases": 572,
  "references": [
   {
    "caveat": "The published dockets are selected by the same label, so this figure measures how much of the courts' own category reaches the RECAP Archive and this site. It does not measure election cases filed under other labels.",
