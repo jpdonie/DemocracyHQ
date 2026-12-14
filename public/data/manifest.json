@@ -1,5 +1,5 @@
 {
- "contentHash": "d7b31fa3ca7c0313c44983d1d8ec49fd0e26f7ca99fba91f80533239b1db54c8",
+ "contentHash": "f9bae142843cdbb511301bc0bb8b2e47b85e122a646d44ce9aab03d2c2071560",
  "counts": {
   "appealsCourtCases": 201,
   "bills": 412,
@@ -10,10 +10,10 @@
   "geographicUnits": 4186,
   "relationships": 36,
   "stateBills": 132,
-  "stateLegislationBills": 8386,
+  "stateLegislationBills": 8406,
   "supremeCourtCases": 25
  },
- "generatedAt": "2026-12-13T02:06:12Z",
+ "generatedAt": "2026-12-14T02:00:31Z",
  "reviewQueue": {
   "byKind": {
    "evidence_check_failed": 2,
@@ -27,8 +27,8 @@
  "schemaVersion": 1,
  "sources": {
   "ca-leginfo-bulk": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "census-cb-2025": {
@@ -57,18 +57,18 @@
    "processingStatus": "ok"
   },
   "courtlistener-api": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "govinfo-bills": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "govinfo-billstatus": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "govinfo-uscode": {
@@ -77,38 +77,38 @@
    "processingStatus": "ok"
   },
   "govinfo-uscourts": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "house-clerk-members": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "nga-governors": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "openstates-api": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "openstates-people": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "scotus-docket": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   },
   "senate-members": {
-   "lastAttempt": "2026-12-13T02:06:12Z",
-   "lastSuccessfulCheck": "2026-12-13T02:06:12Z",
+   "lastAttempt": "2026-12-14T02:00:31Z",
+   "lastSuccessfulCheck": "2026-12-14T02:00:31Z",
    "processingStatus": "ok"
   }
  }
