@@ -777,9 +777,16 @@ def scan(files: Fetcher, cache: Path, previous: Optional[dict], listing: Listing
             skipped[key] = skipped.get(key, 0) + count
 
     prints = {docket: fingerprint(entries) for docket, entries in dockets.items()}
+    # CourtListener can move a docket to another court ID without changing any file.
+    # A cached decision then belongs to a different coverage row.
     to_read = [docket for docket in sorted(dockets)
-               if docket not in before or before[docket][1] != prints[docket] or before[docket][4] != NOT_SELECTED]
+               if docket not in before or before[docket][0] != dockets[docket][0]["court"]
+               or before[docket][1] != prints[docket] or before[docket][4] != NOT_SELECTED]
     reader = Reader(files, cache, attempts=1)
+    if to_read:
+        # Resolve the shared cache directory consistently before concurrent first
+        # writes. On Windows, racing mkdir and Path.resolve can yield mixed prefixes.
+        (reader.cache / "text").mkdir(parents=True, exist_ok=True)
     results: Dict[int, CaseResult] = {}
     count = itertools.count(1)
 
@@ -824,6 +831,11 @@ def scan(files: Fetcher, cache: Path, previous: Optional[dict], listing: Listing
         courts.setdefault(first["court"], {"name": court_name(first["courtName"], first["jurisdiction"]),
                                            "courtType": COURT_TYPES[first["jurisdiction"]],
                                            "stateFips": court_state(first["courtName"])})
+    # A failed read retains the previous observation, including its original court.
+    # That court may have disappeared entirely from the new listing.
+    for row in cases.values():
+        if row[0] not in courts:
+            courts[row[0]] = previous["courts"][row[0]]
     candidates = sum(month.get("candidates", 0) for month in listing.months.values())
     state = {
         "ruleId": SELECTION_RULE_ID, "since": SINCE, "query": SEARCH_QUERY, "scannedAt": now, "fields": STATE_FIELDS,

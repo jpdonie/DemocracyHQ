@@ -524,6 +524,40 @@ def test_the_scan_reads_every_candidate_and_keeps_what_the_rule_found(fetcher, s
     assert case.evaluation["document"] == 30
 
 
+def test_court_change_with_identical_files_does_not_orphan_cached_counts(fetcher, tmp_path, listed):
+    previous = scan_of(fetcher, tmp_path / "one").state
+    months, entries = cl_opinions.listing_of(previous)
+    for entry in entries.values():
+        if entry["court"] == "la":
+            entry["court"] = "la-new"
+    listing = cl_opinions.Listing(months, entries)
+    result = cl_opinions.scan(fetcher, tmp_path / "two", previous, listing, now=T2)
+    assert result.state["cases"]["102"][0] == "la-new"
+    counts = cl_opinions.coverage(result.state)
+    assert "la" not in counts and counts["la-new"]["cases"] == 2
+    assert sum(row["cases"] for row in counts.values()) == len(result.state["cases"])
+
+
+def test_failed_reread_keeps_original_court_and_coverage(fetcher, tmp_path, listed, monkeypatch):
+    previous = scan_of(fetcher, tmp_path / "one").state
+    months, entries = cl_opinions.listing_of(previous)
+    for entry in entries.values():
+        if entry["court"] == "la":
+            entry["court"] = "la-new"
+    original = cl_opinions.read_case
+
+    def fail_one(reader, docket, group):
+        if docket == 101:
+            return cl_opinions.CaseResult(docket, group, error="offline")
+        return original(reader, docket, group)
+
+    monkeypatch.setattr(cl_opinions, "read_case", fail_one)
+    result = cl_opinions.scan(fetcher, tmp_path / "two", previous, cl_opinions.Listing(months, entries), now=T2)
+    assert result.kept == [101] and result.state["cases"]["101"] == previous["cases"]["101"]
+    counts = cl_opinions.coverage(result.state)
+    assert counts["la"]["selected"] == 1 and counts["la-new"]["cases"] == 1
+
+
 def test_a_case_that_was_not_selected_is_read_again_only_when_its_decisions_change(fetcher, session, tmp_path, listed):
     first = scan_of(fetcher, tmp_path / "one")
     session.calls.clear()
@@ -629,6 +663,24 @@ def test_a_second_run_changes_nothing_but_the_times_of_the_check(decisions):
     after = decisions.read("decisions/cases/cl-101.json")
     assert (after["firstObservedAt"], after["lastCheckedAt"], after["contentHash"]) == (T1, T2, before["contentHash"])
     assert {**after, "lastCheckedAt": None, "verification": None} == {**before, "lastCheckedAt": None, "verification": None}
+
+
+def test_held_case_keeps_its_scan_row_across_court_change_and_recovers(decisions):
+    assert decisions.run(STAGES, now=T1)[0] == 0
+    before = decisions.read("decisions/cases/cl-103.json")
+    scan = decisions.read("decisions/scan.json")
+    moved = {**DISTRICT, "court_id": "tx-new"}
+    decisions.search.items = [LEAGUE, SUPPLIER, moved]
+    code, ctx = decisions.run(STAGES, now=T2)
+    assert code == 0 and any(item["kind"] == "regression" and item["entity"] == "cl-103" for item in ctx.review)
+    assert decisions.read("decisions/cases/cl-103.json") == before
+    assert decisions.read("decisions/scan.json")["cases"]["103"] == scan["cases"]["103"]
+    counts = decisions.read("decisions/index.json")["coverage"]
+    assert counts["txnd"]["selected"] == 1 and counts["tx-new"]["selected"] == 0
+    decisions.search.items.append({**DISSENT, "court_id": "tx-new"})
+    assert decisions.run(STAGES, now=T3)[0] == 0
+    assert decisions.read("decisions/cases/cl-103.json")["courtId"] == "tx-new"
+    assert "txnd" not in decisions.read("decisions/index.json")["coverage"]
 
 
 def test_a_run_asks_the_search_no_more_often_than_it_may_and_says_which_months_are_still_unread(decisions, monkeypatch):

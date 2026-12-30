@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import datetime, timedelta
 from typing import Callable, Dict, List, Optional
 
 from .. import classify
@@ -111,7 +112,7 @@ def compact(item: dict) -> Optional[dict]:
         "name": name, "docketNumber": number, "filed": filed, "terminated": _day(item.get("dateTerminated")),
         "nature": _text(nature.group(1) or nature.group(2)), "cause": _text(item.get("cause")),
         "url": url if isinstance(url, str) and url.startswith("/docket/") else "",
-        # When CourtListener last changed its record of the docket: a docket whose stamp has not moved is not read again.
+        # A change in the listing timestamp prioritizes this docket for a fresh read.
         "stamp": _text(meta.get("timestamp")),
     }
 
@@ -273,7 +274,8 @@ def refresh(fetcher: Fetcher, published: Dict[str, dict], *, now: str, requests:
 
     ``published`` holds the records published before that were made from a docket, by case id. A docket that has no
     such record is read first, the newest first; then the dockets whose record CourtListener has changed since they
-    were read. A docket whose stamp has not moved keeps its record without a request.
+    were read. Use the remaining budget to recheck unchanged dockets oldest first.
+    Only complete reads can advance lastCheckedAt. A search timestamp alone cannot.
     """
     result = Refresh()
     budget = Budget(requests)
@@ -290,12 +292,20 @@ def refresh(fetcher: Fetcher, published: Dict[str, dict], *, now: str, requests:
         raise ListingError(f"CourtListener's search lists {len(listed)} dockets, less than half of the {len(published)} published before")
     result.listed = {docket["docket"]: docket for docket in listed}
 
-    def stale(docket: dict) -> bool:
-        before = published.get(cl_opinions.case_id(docket["docket"]))
-        return not before or not docket["stamp"] or before.get("sourcePublishedAt") != docket["stamp"]
+    # Start well before the seven-day stale limit. A full sweep takes several daily
+    # budgets, and rereading yesterday's records would consume spare capacity too early.
+    cutoff = (datetime.fromisoformat(now) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    queue = sorted((docket for docket in listed if stale(docket)),
-                   key=lambda docket: (cl_opinions.case_id(docket["docket"]) in published, tuple(-ord(c) for c in docket["filed"]), docket["docket"]))
+    queue = []
+    due = []
+    for docket in listed:
+        before = published.get(cl_opinions.case_id(docket["docket"]))
+        if not before or not docket["stamp"] or before.get("sourcePublishedAt") != docket["stamp"]:
+            queue.append(docket)
+        elif (before.get("lastCheckedAt") or "") <= cutoff:
+            due.append(docket)
+    queue.sort(key=lambda d: (cl_opinions.case_id(d["docket"]) in published, tuple(-ord(c) for c in d["filed"]), d["docket"]))
+    queue.extend(sorted(due, key=lambda d: (published[cl_opinions.case_id(d["docket"])].get("lastCheckedAt") or "", d["docket"])))
     for position, docket in enumerate(queue):
         cid = cl_opinions.case_id(docket["docket"])
         if result.limited:
