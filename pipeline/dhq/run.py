@@ -1493,6 +1493,17 @@ def _recap_dockets(ctx: Context, fetcher: Fetcher, previous_index: dict) -> tupl
         if case_id in result.built:
             new = result.built[case_id].model_dump(mode="json")
             kept = keep_previous_if_regressed(ctx, f"{DECISIONS_DIR}/cases/{case_id}.json", new, _docket_size, case_id) if case_id in published else new
+            previous = published.get(case_id)
+            if (kept is new and previous and previous.get("sourcePublishedAt")
+                    and previous["sourcePublishedAt"] == new.get("sourcePublishedAt")):
+                # With the same listing stamp a partial response may still have the
+                # full row count, but only document labels or placeholders as text.
+                for old, fresh in zip(previous["events"], new["events"]):
+                    was, now = old["description"], fresh["description"]
+                    if len(now) < len(was) or (now.endswith("The archive holds no text for this entry.") and now != was):
+                        ctx.flag("regression", case_id, "RECAP entry text shrank without a new listing timestamp; kept published version")
+                        kept = previous
+                        break
             records[case_id] = kept
             if kept is new:
                 built.add(case_id)
@@ -1564,6 +1575,14 @@ def stage_courtlistener(ctx: Context) -> None:
         built = case.model_dump(mode="json")
         obj = keep_previous_if_regressed(ctx, rel_path, built, _docket_size, case_id) if previous else built
         if obj is not built:
+            # A clipped reread can also move the docket to another court. Keep the
+            # same observation in the scan as in the published case until it recovers.
+            if obj["courtId"] != built["courtId"]:
+                old_row = previous_state["cases"][str(docket)]
+                if old_row[0] != obj["courtId"]:
+                    raise RuntimeError(f"{case_id}: the previous scan and published court disagree")
+                result.state["cases"][str(docket)] = old_row
+                result.state["courts"].setdefault(old_row[0], previous_state["courts"][old_row[0]])
             held += 1
             carried.append(obj)
             continue
