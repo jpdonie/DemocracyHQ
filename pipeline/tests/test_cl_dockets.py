@@ -328,6 +328,16 @@ def test_stale_warnings_clear_only_after_a_complete_docket_reread(dockets, monke
     assert dockets.read("decisions/cases/cl-900.json")["lastCheckedAt"] == now
 
 
+def test_unchanged_stamp_does_not_hide_loss_of_clerk_text(dockets):
+    assert dockets.run(STAGES, now=T1)[0] == 0
+    before = dockets.read("decisions/cases/cl-900.json")
+    dockets.served.by_docket[900] = [{**ENTRY_LIST[0], "description": ""}]
+    code, ctx = dockets.run(STAGES, now="2026-06-11T10:00:00Z")
+    assert code == 1
+    assert dockets.read("decisions/cases/cl-900.json") == before
+    assert any(item["kind"] == "regression" and item["entity"] == "cl-900" for item in ctx.review)
+
+
 def test_a_run_that_cannot_reach_every_docket_says_how_many_wait(dockets, monkeypatch):
     monkeypatch.setenv("DHQ_CL_DOCKET_REQUESTS", "2")
     code, ctx = dockets.run(STAGES, now=T1)

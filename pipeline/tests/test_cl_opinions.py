@@ -665,6 +665,24 @@ def test_a_second_run_changes_nothing_but_the_times_of_the_check(decisions):
     assert {**after, "lastCheckedAt": None, "verification": None} == {**before, "lastCheckedAt": None, "verification": None}
 
 
+def test_held_case_keeps_its_scan_row_across_court_change_and_recovers(decisions):
+    assert decisions.run(STAGES, now=T1)[0] == 0
+    before = decisions.read("decisions/cases/cl-103.json")
+    scan = decisions.read("decisions/scan.json")
+    moved = {**DISTRICT, "court_id": "tx-new"}
+    decisions.search.items = [LEAGUE, SUPPLIER, moved]
+    code, ctx = decisions.run(STAGES, now=T2)
+    assert code == 0 and any(item["kind"] == "regression" and item["entity"] == "cl-103" for item in ctx.review)
+    assert decisions.read("decisions/cases/cl-103.json") == before
+    assert decisions.read("decisions/scan.json")["cases"]["103"] == scan["cases"]["103"]
+    counts = decisions.read("decisions/index.json")["coverage"]
+    assert counts["txnd"]["selected"] == 1 and counts["tx-new"]["selected"] == 0
+    decisions.search.items.append({**DISSENT, "court_id": "tx-new"})
+    assert decisions.run(STAGES, now=T3)[0] == 0
+    assert decisions.read("decisions/cases/cl-103.json")["courtId"] == "tx-new"
+    assert "txnd" not in decisions.read("decisions/index.json")["coverage"]
+
+
 def test_a_run_asks_the_search_no_more_often_than_it_may_and_says_which_months_are_still_unread(decisions, monkeypatch):
     monkeypatch.setenv("DHQ_CL_REQUESTS", "3")
     code, ctx = decisions.run(STAGES, now=T1)
