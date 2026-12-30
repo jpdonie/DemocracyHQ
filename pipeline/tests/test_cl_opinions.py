@@ -524,6 +524,40 @@ def test_the_scan_reads_every_candidate_and_keeps_what_the_rule_found(fetcher, s
     assert case.evaluation["document"] == 30
 
 
+def test_court_change_with_identical_files_does_not_orphan_cached_counts(fetcher, tmp_path, listed):
+    previous = scan_of(fetcher, tmp_path / "one").state
+    months, entries = cl_opinions.listing_of(previous)
+    for entry in entries.values():
+        if entry["court"] == "la":
+            entry["court"] = "la-new"
+    listing = cl_opinions.Listing(months, entries)
+    result = cl_opinions.scan(fetcher, tmp_path / "two", previous, listing, now=T2)
+    assert result.state["cases"]["102"][0] == "la-new"
+    counts = cl_opinions.coverage(result.state)
+    assert "la" not in counts and counts["la-new"]["cases"] == 2
+    assert sum(row["cases"] for row in counts.values()) == len(result.state["cases"])
+
+
+def test_failed_reread_keeps_original_court_and_coverage(fetcher, tmp_path, listed, monkeypatch):
+    previous = scan_of(fetcher, tmp_path / "one").state
+    months, entries = cl_opinions.listing_of(previous)
+    for entry in entries.values():
+        if entry["court"] == "la":
+            entry["court"] = "la-new"
+    original = cl_opinions.read_case
+
+    def fail_one(reader, docket, group):
+        if docket == 101:
+            return cl_opinions.CaseResult(docket, group, error="offline")
+        return original(reader, docket, group)
+
+    monkeypatch.setattr(cl_opinions, "read_case", fail_one)
+    result = cl_opinions.scan(fetcher, tmp_path / "two", previous, cl_opinions.Listing(months, entries), now=T2)
+    assert result.kept == [101] and result.state["cases"]["101"] == previous["cases"]["101"]
+    counts = cl_opinions.coverage(result.state)
+    assert counts["la"]["selected"] == 1 and counts["la-new"]["cases"] == 1
+
+
 def test_a_case_that_was_not_selected_is_read_again_only_when_its_decisions_change(fetcher, session, tmp_path, listed):
     first = scan_of(fetcher, tmp_path / "one")
     session.calls.clear()

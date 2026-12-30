@@ -216,6 +216,26 @@ def test_a_run_reads_the_dockets_never_read_first_and_leaves_an_unchanged_one_al
     assert second.built["cl-4"].firstObservedAt == T1 and sorted(second.listed) == [1, 2, 3, 4]
 
 
+def test_unchanged_dockets_are_reread_oldest_first_within_budget(fetcher, session, signed):
+    search = Search(session)
+    search.dockets = [docket(1), docket(2), docket(3)]
+    served = Dockets(session, {n: [entry(1, "2026-03-02", "COMPLAINT")] for n in (1, 2, 3)})
+    first = cl_dockets.refresh(fetcher, {}, now=T1, requests=10)
+    published = {cid: case.model_dump(mode="json") for cid, case in first.built.items()}
+    published["cl-1"]["lastCheckedAt"] = T2
+    served.asked.clear()
+    now = "2026-06-11T10:00:00Z"
+    second = cl_dockets.refresh(fetcher, published, now=now, requests=2)
+    assert second.requests == 2 and served.asked == [2] and sorted(second.built) == ["cl-2"]
+    assert second.built["cl-2"].lastCheckedAt == now
+    assert second.built["cl-2"].firstObservedAt == T1
+    assert second.built["cl-2"].contentHash == published["cl-2"]["contentHash"]
+    assert published["cl-3"]["lastCheckedAt"] == T1 and not second.waiting
+    published["cl-2"] = second.built["cl-2"].model_dump(mode="json")
+    third = cl_dockets.refresh(fetcher, published, now=now, requests=2)
+    assert sorted(third.built) == ["cl-3"]
+
+
 def test_a_docket_that_cannot_be_read_fails_alone_and_a_list_that_shrank_is_not_believed(fetcher, session, sleeps, signed):
     search = Search(session)
     search.dockets = [docket(1), docket(2)]
@@ -292,6 +312,20 @@ def test_a_second_run_reads_no_docket_again_and_changes_nothing_but_the_decision
     assert dockets.read("decisions/cases/cl-900.json") == before
     index = dockets.read("decisions/index.json")
     assert (index["dockets"]["listedAt"], index["dockets"]["published"], index["dockets"]["readInThisRun"]) == (T2, 2, 0)
+
+
+def test_stale_warnings_clear_only_after_a_complete_docket_reread(dockets, monkeypatch):
+    assert dockets.run(STAGES, now=T1)[0] == 0
+    before = dockets.read("decisions/cases/cl-900.json")
+    now = "2026-06-11T10:00:00Z"
+    monkeypatch.setenv("DHQ_CL_DOCKET_REQUESTS", "1")
+    code, ctx = dockets.run(STAGES, now=now)
+    assert code == 1 and dockets.read("decisions/cases/cl-900.json") == before
+    assert any(item["kind"] == "stale_record" and item["entity"] == "cl-900" for item in ctx.review)
+    monkeypatch.setenv("DHQ_CL_DOCKET_REQUESTS", "50")
+    code, ctx = dockets.run(STAGES, now=now)
+    assert code == 0 and not any(item["kind"] == "stale_record" for item in ctx.review)
+    assert dockets.read("decisions/cases/cl-900.json")["lastCheckedAt"] == now
 
 
 def test_a_run_that_cannot_reach_every_docket_says_how_many_wait(dockets, monkeypatch):
