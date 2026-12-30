@@ -9,6 +9,7 @@ import json
 
 import pytest
 
+from dhq import run
 from dhq.adapters import cl_dockets, cl_opinions
 from dhq.adapters.cl_opinions import Budget
 from dhq.http import FetchError
@@ -328,6 +329,80 @@ def test_stale_warnings_clear_only_after_a_complete_docket_reread(dockets, monke
     assert dockets.read("decisions/cases/cl-900.json")["lastCheckedAt"] == now
 
 
+DAYS = [f"2026-06-{day:02d}T10:00:00Z" for day in range(1, 31)]
+
+
+@pytest.fixture
+def held(dockets, monkeypatch):
+    """Two dockets last read on 1 June; the answer for docket 103, the first in the queue, has since lost its text without
+    a new change stamp. A run has the request for the list and one more, and docket 103 was held for review on 11 June."""
+    dockets.served.by_docket = {103: ENTRY_LIST[:1], 900: ENTRY_LIST[:1]}
+    assert dockets.run(STAGES, now=DAYS[0])[0] == 0
+    dockets.before = dockets.read("decisions/cases/cl-103.json")
+    dockets.served.by_docket[103] = [{**ENTRY_LIST[0], "description": ""}]
+    monkeypatch.setenv("DHQ_CL_DOCKET_REQUESTS", "2")
+
+    def day(number):
+        """Run on that day of June: the dockets asked for, and the days on which the held ones were flagged."""
+        dockets.served.asked.clear()
+        code, ctx = dockets.run(STAGES, now=DAYS[number - 1])
+        queue = json.loads((dockets.staging / "review.json").read_text(encoding="utf-8"))["items"]
+        dockets.code, dockets.stale = code, sorted(item["entity"] for item in queue if item["kind"] == "stale_record" and item["entity"] in ("cl-103", "cl-900"))
+        return list(dockets.served.asked), [(item["entity"], int(item["flaggedAt"][8:10])) for item in queue if item["kind"] == "regression"]
+
+    dockets.day = day
+    assert day(11) == ([103], [("cl-103", 11)])
+    return dockets
+
+
+def test_a_held_docket_takes_its_turn_and_does_not_keep_the_others_waiting(held):
+    # The other docket is next. The held one stays in the review queue as it was flagged, is as stale as it was and
+    # keeps its published record: only its place in the queue has changed.
+    assert held.day(12) == ([900], [("cl-103", 11)])
+    assert held.code == 1 and held.stale == ["cl-103"]
+    assert held.day(13) == ([103], [("cl-103", 13)])  # two days after the last try, like any other docket
+    assert held.day(14) == ([900], [("cl-103", 13)])
+    assert held.read("decisions/cases/cl-103.json") == held.before
+    # Its text comes back: the next turn accepts it, and the review item and the stale mark are gone.
+    held.served.by_docket[103] = ENTRY_LIST[:1]
+    assert held.day(15) == ([103], [])
+    assert held.code == 0 and held.stale == [] and held.read("decisions/cases/cl-103.json")["lastCheckedAt"] == DAYS[14]
+
+
+def test_a_held_docket_that_courtlistener_changes_goes_to_the_front_once(held):
+    held.search.dockets[0]["meta"] = {"timestamp": "2026-06-12T08:00:00.123456Z"}
+    held.served.by_docket[103] = []  # changed, and still smaller than published
+    assert held.day(12) == ([103], [("cl-103", 12)])
+    assert held.day(13) == ([900], [("cl-103", 12)])  # not changed since that try: no longer ahead of the others
+    held.search.dockets[0]["meta"] = {"timestamp": "a time that cannot be read"}
+    assert held.day(14)[0] == [103]
+
+
+@pytest.mark.parametrize("trouble", ["the list is not read", "the stage fails", "the entries are refused"])
+def test_a_run_that_learns_nothing_about_a_held_docket_leaves_it_in_the_review_queue(held, session, monkeypatch, trouble):
+    with monkeypatch.context() as patch:
+        if trouble == "the list is not read":
+            patch.setenv("DHQ_CL_DOCKET_REQUESTS", "0")
+        elif trouble == "the stage fails":
+            patch.setattr(cl_opinions, "coverage", lambda state: 1 / 0)
+        else:
+            session.on(ENTRIES, FakeResponse(429, {}, {"Retry-After": "1636"}))
+        assert held.day(12)[1] == [("cl-103", 11)]
+    session.on(ENTRIES, held.served.first)
+    assert held.day(13)[0] == [900]  # and its place in the queue is remembered
+
+
+def test_without_the_review_queue_a_held_docket_is_read_first_and_flagged_again(held):
+    (held.staging / "review.json").unlink()  # the Actions cache entry is gone
+    assert held.day(12) == ([103], [("cl-103", 12)])
+    assert held.day(13) == ([900], [("cl-103", 12)])
+
+
+def test_a_held_docket_that_leaves_the_list_leaves_the_review_queue(held):
+    held.search.dockets = held.search.dockets[1:]
+    assert held.day(12) == ([900], [])
+
+
 def test_unchanged_stamp_does_not_hide_loss_of_clerk_text(dockets):
     assert dockets.run(STAGES, now=T1)[0] == 0
     before = dockets.read("decisions/cases/cl-900.json")
@@ -375,3 +450,41 @@ def test_a_docket_that_leaves_the_list_is_no_longer_published_and_its_case_is_sh
     dockets.run(STAGES, now=T2)
     # Half of the published dockets or more gone at once is not believed: the list is refused and the dockets stay.
     assert "cl-900" in json.dumps(dockets.read("decisions/index.json")["cases"])
+
+
+@pytest.mark.parametrize("bad", ["zzz", "2099-01-01T10:00:00Z", "2026-03-04", None, 12])
+def test_bad_cache_does_not_hide_unchecked_docket(monkeypatch, bad):
+    now = "2026-12-30T12:00:00Z"
+    old = "2026-11-01T12:00:00Z"
+    record = {"sourcePublishedAt": old, "lastCheckedAt": old}
+    listing = {"docket": 101, "filed": "2026-01-01", "stamp": old}
+    seen = []
+    monkeypatch.setattr(cl_dockets, "list_dockets", lambda *_: [listing])
+    monkeypatch.setattr(cl_dockets, "read_entries", lambda f, number, budget: seen.append(number))
+    cl_dockets.refresh(None, {"cl-101": record}, now=now, tried={"cl-101": bad})
+    assert seen == [101]
+
+
+def test_unused_search_pages_are_lent_only_after_a_complete_scan(monkeypatch):
+    for key in ("DHQ_CL_REQUESTS", "DHQ_CL_DOCKET_REQUESTS"):
+        monkeypatch.delenv(key, raising=False)
+    months = ["2026-11", "2026-12"]
+    listing = cl_opinions.Listing(months={}, entries={}, read=months.copy(), requests=277)
+    assert run._docket_requests(listing, months) == 383
+    for used in range(1, 361):
+        listing.requests = used
+        assert run._docket_requests(listing, months) + used == 660
+    listing.requests = 277
+    listing.read.pop()
+    assert run._docket_requests(listing, months) == 300
+    listing.read = months.copy()
+    listing.doubted = [months[0]]
+    assert run._docket_requests(listing, months) == 300
+    listing.doubted.clear()
+    listing.limited = Exception("throttled")
+    assert run._docket_requests(listing, months) == 300
+    listing.limited = None
+    monkeypatch.setenv("DHQ_CL_REQUESTS", "360")
+    assert run._docket_requests(listing, months) == 300
+    monkeypatch.setenv("DHQ_CL_DOCKET_REQUESTS", "0")
+    assert run._docket_requests(listing, months) == 0
