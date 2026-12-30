@@ -100,6 +100,10 @@ class Context:
         #: The queue published with this release: ``review`` (less the items of stages that raised) plus the
         #: earlier items of stages that did not run or that raised.
         self.queue: List[dict] = []
+        #: The review queue of the published data, as the run found it.
+        self.earlier: List[dict] = []
+        #: Items of ``earlier`` that a stage which succeeded could not settle: they stay in the queue as they are.
+        self.unsettled: List[dict] = []
         self.stage: Optional[str] = None
         self.published_dirs: List[str] = []
         self.published_files: List[str] = []
@@ -1450,15 +1454,21 @@ def _courtlistener_requests() -> int:
         return cl_opinions.REQUESTS_PER_RUN
 
 
-def _docket_requests() -> int:
-    """``DHQ_CL_DOCKET_REQUESTS``: how many requests a run may send to CourtListener for dockets and their entries."""
+def _docket_requests(listing: cl_opinions.Listing, months: List[str]) -> int:
+    """Lend unused search pages to RECAP only after a complete, unthrottled scan with default budgets."""
+    if ("DHQ_CL_REQUESTS" not in os.environ and "DHQ_CL_DOCKET_REQUESTS" not in os.environ
+            and not listing.limited and not listing.doubted and months and set(listing.read) == set(months)
+            and 0 < listing.requests < cl_opinions.REQUESTS_PER_RUN):
+        spare = cl_opinions.REQUESTS_PER_RUN - listing.requests
+        log.info("courtlistener: all months read using %s pages, lending %s unused pages to dockets", listing.requests, spare)
+        return cl_dockets.REQUESTS_PER_RUN + spare
     try:
         return max(0, int(os.environ.get("DHQ_CL_DOCKET_REQUESTS", "") or cl_dockets.REQUESTS_PER_RUN))
     except ValueError:
         return cl_dockets.REQUESTS_PER_RUN
 
 
-def _recap_dockets(ctx: Context, fetcher: Fetcher, previous_index: dict) -> tuple[Dict[str, dict], set, dict, List[str]]:
+def _recap_dockets(ctx: Context, fetcher: Fetcher, previous_index: dict, requests: int) -> tuple[Dict[str, dict], set, dict, List[str]]:
     """The dockets of voting cases in the federal district courts that the RECAP Archive holds (``cl_dockets``).
 
     Returns the records to publish by case id, the ids among them that were built in this run, the block the index
@@ -1472,14 +1482,21 @@ def _recap_dockets(ctx: Context, fetcher: Fetcher, previous_index: dict) -> tupl
             if cl_dockets.is_docket_record(record):
                 published[record["id"]] = record
     before = previous_index.get("dockets") or {}
+    # Dockets whose smaller answer an earlier run held for review. A run that does not read such a docket again has not
+    # settled that: the review queue keeps the item, and with it the time of the last try.
+    held = {item["entity"]: item for item in ctx.earlier
+            if item.get("kind") == "regression" and item.get("stage") == ctx.stage and item.get("entity") in published}
     notes: List[str] = []
     try:
-        result = cl_dockets.refresh(fetcher, published, now=ctx.now, requests=_docket_requests(),
+        result = cl_dockets.refresh(fetcher, published, now=ctx.now, requests=requests,
+                                    tried={case_id: item.get("flaggedAt") for case_id, item in held.items()},
                                     progress=lambda done, of: log.info("courtlistener: docket %s of %s read", done, of))
     except (FetchError, cl_opinions.ListingError) as exc:
         ctx.flag("fetch_failed", f"{cl_dockets.SOURCE_ID}:dockets", f"the list of dockets could not be read from CourtListener: {exc}"[:300])
         notes.append("the list of dockets of the RECAP Archive could not be read; the dockets published before are kept")
         result = cl_dockets.Refresh()
+    listed = published if result.listed is None else {cl_opinions.case_id(docket) for docket in result.listed}
+    ctx.unsettled.extend(item for case_id, item in held.items() if case_id in listed and case_id not in result.built)
     if result.listed is None:
         if result.limited and not notes:
             notes.append(f"the list of dockets of the RECAP Archive was not read ({result.limited}); the dockets published before are kept")
@@ -1550,7 +1567,8 @@ def stage_courtlistener(ctx: Context) -> None:
     out = ctx.staging / DECISIONS_DIR
     reader = cl_opinions.Reader(files, cache)
     # A case whose docket the RECAP Archive holds is published from the docket, which says more than its decisions do.
-    docket_records, dockets_built, docket_block, docket_notes = _recap_dockets(ctx, search, previous_index)
+    docket_records, dockets_built, docket_block, docket_notes = _recap_dockets(
+        ctx, search, previous_index, _docket_requests(listing, every_month))
 
     for docket, error in sorted(result.failed.items()):
         ctx.flag("fetch_failed", cl_opinions.case_id(docket), f"the case could not be read from CourtListener: {error}"[:300])
@@ -2822,6 +2840,7 @@ def run(stage_names: List[str], ctx: Optional[Context] = None) -> int:
     except ValueError as exc:
         log.warning("the earlier review queue could not be read (%s); it is not carried over", exc)
         earlier = []
+    ctx.earlier = earlier
     if ctx.staging.exists():
         shutil.rmtree(ctx.staging)
     if ctx.scratch.exists():
@@ -2852,7 +2871,8 @@ def run(stage_names: List[str], ctx: Optional[Context] = None) -> int:
     current = [item for item in ctx.review if item["stage"] not in failed]
     discarded = [{**item, "notPublished": True} for item in ctx.review if item["stage"] in failed]
     fresh = {(item["kind"], item["entity"]) for item in current}
-    ctx.queue = current + [item for item in earlier if item.get("stage") in unchanged and (item["kind"], item["entity"]) not in fresh]
+    ctx.queue = current + [item for item in earlier if (item.get("stage") in unchanged or item in ctx.unsettled)
+                           and (item["kind"], item["entity"]) not in fresh]
     # Written before validation, so that the artifact of a run that fails it holds the items that explain why.
     write_json(review_path, {"generatedAt": ctx.now, "items": ctx.queue + discarded}, indent=1)
 
