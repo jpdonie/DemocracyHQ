@@ -1,5 +1,5 @@
 {
- "contentHash": "87a5a314b6c11d0324a93bf1bafa0c68fc7623a46ff117dacfef4ea144f352c1",
+ "contentHash": "bd754a9b7a29b79ca2b44b0a6d7633dcdd5d051d1b22bc669487b8636fca3bf9",
  "counts": {
   "appealsCourtCases": 204,
   "bills": 424,
@@ -13,19 +13,18 @@
   "stateLegislationBills": 8594,
   "supremeCourtCases": 25
  },
- "generatedAt": "2026-12-30T14:12:42Z",
+ "generatedAt": "2026-12-30T15:41:40Z",
  "reviewQueue": {
   "byKind": {
-   "case_left_selection": 1,
    "evidence_check_failed": 2,
    "evidence_not_case_specific": 2,
-   "new_selection": 10,
+   "new_selection": 1,
    "opening_unavailable": 2,
-   "regression": 11,
-   "stale_record": 296,
+   "regression": 26,
+   "stale_record": 267,
    "text_version_note": 1
   },
-  "items": 325
+  "items": 301
  },
  "schemaVersion": 1,
  "sources": {
@@ -60,8 +59,8 @@
    "processingStatus": "ok"
   },
   "courtlistener-api": {
-   "lastAttempt": "2026-12-30T14:12:42Z",
-   "lastSuccessfulCheck": "2026-12-30T14:12:42Z",
+   "lastAttempt": "2026-12-30T15:41:40Z",
+   "lastSuccessfulCheck": "2026-12-30T15:41:40Z",
    "processingStatus": "ok"
   },
   "govinfo-bills": {

@@ -6,7 +6,7 @@
   "ruleId": "eval-audit-1",
   "schema": "dhq-audit-1"
  },
- "generatedAt": "2026-12-30T14:12:42Z",
+ "generatedAt": "2026-12-30T15:41:40Z",
  "interval": {
   "level": 0.95,
   "method": "wilson"
