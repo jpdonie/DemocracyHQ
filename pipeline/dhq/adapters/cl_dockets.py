@@ -71,6 +71,7 @@ ENTRY_RULE_ID = "recap-entry-1"
 #: pace of the search (``cl_opinions.SEARCH_INTERVAL``). With the search's own requests a run stays well under the
 #: thousand an hour the token is allowed. Dockets that are not read in a run keep their published record and are read
 #: on a later one, those never read first.
+#: The runner may also spend unused default opinion pages after every month was read.
 REQUESTS_PER_RUN = 300
 #: A list of dockets that holds less than this share of the dockets published before is not believed.
 MIN_LISTING_SHARE = 0.5
@@ -268,14 +269,36 @@ def is_docket_record(record: Optional[dict]) -> bool:
     return bool(record) and record.get("docketType") == DOCKET_TYPE
 
 
+def _valid_try(value: object, now: str) -> bool:
+    """Only trust review times written in the pipeline's UTC format, never a future cache entry."""
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value):
+        return False
+    try:
+        return datetime.fromisoformat(value) <= datetime.fromisoformat(now)
+    except (TypeError, ValueError):
+        return False
+
+
+def _seen_since(stamp: str, tried: Optional[str]) -> bool:
+    """Whether a docket was last tried after CourtListener's change stamp ``stamp``. A time that cannot be read says no."""
+    try:
+        return bool(tried) and datetime.fromisoformat(stamp) <= datetime.fromisoformat(tried)
+    except (TypeError, ValueError):
+        return False
+
+
 def refresh(fetcher: Fetcher, published: Dict[str, dict], *, now: str, requests: int = REQUESTS_PER_RUN,
-            progress: Optional[Callable[[int, int], None]] = None) -> Refresh:
+            tried: Optional[Dict[str, str]] = None, progress: Optional[Callable[[int, int], None]] = None) -> Refresh:
     """List the dockets and read as many of them as the run's requests allow.
 
     ``published`` holds the records published before that were made from a docket, by case id. A docket that has no
     such record is read first, the newest first; then the dockets whose record CourtListener has changed since they
     were read. Use the remaining budget to recheck unchanged dockets oldest first.
     Only complete reads can advance lastCheckedAt. A search timestamp alone cannot.
+
+    ``tried`` says when a docket was last read whose smaller answer was held for review. Its record keeps the date of
+    the last good reading, so by that date alone it would be read first in every run, before dockets not reached yet.
+    It takes its turn by the last try instead, and goes to the front again once CourtListener has changed it since.
     """
     result = Refresh()
     budget = Budget(requests)
@@ -296,16 +319,24 @@ def refresh(fetcher: Fetcher, published: Dict[str, dict], *, now: str, requests:
     # budgets, and rereading yesterday's records would consume spare capacity too early.
     cutoff = (datetime.fromisoformat(now) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    tried = {cid: t for cid, t in (tried or {}).items() if _valid_try(t, now)}
+
+    def last_try(docket: dict) -> str:
+        cid = cl_opinions.case_id(docket["docket"])
+        return max(published[cid].get("lastCheckedAt") or "", tried.get(cid) or "")
+
     queue = []
     due = []
     for docket in listed:
-        before = published.get(cl_opinions.case_id(docket["docket"]))
-        if not before or not docket["stamp"] or before.get("sourcePublishedAt") != docket["stamp"]:
+        cid = cl_opinions.case_id(docket["docket"])
+        before = published.get(cid)
+        if not before or not docket["stamp"] or (before.get("sourcePublishedAt") != docket["stamp"]
+                                                 and not _seen_since(docket["stamp"], tried.get(cid))):
             queue.append(docket)
-        elif (before.get("lastCheckedAt") or "") <= cutoff:
+        elif last_try(docket) <= cutoff:
             due.append(docket)
     queue.sort(key=lambda d: (cl_opinions.case_id(d["docket"]) in published, tuple(-ord(c) for c in d["filed"]), d["docket"]))
-    queue.extend(sorted(due, key=lambda d: (published[cl_opinions.case_id(d["docket"])].get("lastCheckedAt") or "", d["docket"])))
+    queue.extend(sorted(due, key=lambda d: (last_try(d), d["docket"])))
     for position, docket in enumerate(queue):
         cid = cl_opinions.case_id(docket["docket"])
         if result.limited:
